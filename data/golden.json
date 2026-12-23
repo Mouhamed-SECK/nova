@@ -1,0 +1,1390 @@
+[
+  {
+    "id": "Q01",
+    "question": "Bonjour, si je commande mes baskets aujourd'hui vers 16 h en livraison à domicile, je les reçois quand ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "livraison/modes-delais.md",
+        "heading": "Délai de préparation"
+      },
+      {
+        "page": "livraison/modes-delais.md",
+        "heading": "Livraison à domicile (Colissimo)"
+      }
+    ],
+    "answer": "Validée après 14 h, la commande est préparée et expédiée le jour suivant (le lundi si c'est un samedi après 14 h ou un dimanche), puis Colissimo livre en 2 à 4 jours ouvrés après l'expédition.",
+    "difficulty": "difficile",
+    "type": "multi-passages",
+    "evidence": [
+      "une commande validée après 14 h, ou le dimanche, est préparée le jour suivant",
+      "Délai : 2 à 4 jours ouvrés après l'expédition"
+    ]
+  },
+  {
+    "id": "Q02",
+    "question": "j'habite à Genève, la livraison c'est combien et en combien de temps ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "livraison/international.md",
+        "heading": "Tarifs et délais à l'étranger"
+      }
+    ],
+    "answer": "La livraison à domicile en Suisse coûte 14,90 € et prend 5 à 8 jours ouvrés après l'expédition ; les droits et taxes à l'arrivée sont à votre charge.",
+    "difficulty": "moyen",
+    "type": "tableau",
+    "evidence": [
+      "| Suisse | À domicile | 5 à 8 jours ouvrés | 14,90 € | À la charge du client |"
+    ]
+  },
+  {
+    "id": "Q03",
+    "question": "Je suis à Bruxelles et mon panier fait 120 €, la livraison est offerte non ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "livraison/international.md",
+        "heading": "Tarifs et délais à l'étranger"
+      }
+    ],
+    "answer": "Non : la livraison offerte dès 100 € ne vaut que pour la France métropolitaine. Vers la Belgique, la livraison à domicile coûte 7,90 € quel que soit le montant.",
+    "difficulty": "difficile",
+    "type": "piège",
+    "evidence": [
+      "La livraison offerte dès 100 € s'applique uniquement à la France métropolitaine"
+    ]
+  },
+  {
+    "id": "Q04",
+    "question": "Mon panier fait 130 €, si je prends l'express Chronopost c'est gratuit aussi ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "livraison/modes-delais.md",
+        "heading": "Livraison express (Chronopost)"
+      }
+    ],
+    "answer": "Non, l'express coûte 9,90 € même au-delà de 100 € : seule la livraison standard (domicile ou point relais) est offerte dès 100 €.",
+    "difficulty": "moyen",
+    "type": "exception",
+    "evidence": [
+      "Prix : 9,90 €, y compris pour les commandes de plus de 100 €"
+    ]
+  },
+  {
+    "id": "Q05",
+    "question": "Mon colis devait arriver lundi, on est jeudi et toujours rien. Je fais quoi ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "livraison/retard-perte.md",
+        "heading": "Au-delà de 2 jours ouvrés de retard : l'enquête transporteur"
+      }
+    ],
+    "answer": "Au-delà de 2 jours ouvrés après la date estimée, contactez Nova ou un conseiller avec le numéro de commande : Kixora ouvre une enquête auprès du transporteur, qui a en général 10 jours ouvrés pour retrouver le colis.",
+    "difficulty": "moyen",
+    "type": "numérique",
+    "evidence": [
+      "Nous ouvrons une **enquête auprès du transporteur**"
+    ]
+  },
+  {
+    "id": "Q06",
+    "question": "Ça fait 9 jours que j'attends après la date prévue, je veux annuler et être remboursé. Vous pouvez refuser ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "livraison/retard-perte.md",
+        "heading": "Au-delà de 7 jours de retard : annulation et remboursement de droit"
+      }
+    ],
+    "answer": "Non : au-delà de 7 jours après la date estimée, l'annulation et le remboursement intégral, frais de livraison compris, sont de droit, sur le moyen de paiement d'origine.",
+    "difficulty": "facile",
+    "type": "numérique",
+    "evidence": [
+      "Ce remboursement est de droit : il ne peut pas vous être refusé"
+    ]
+  },
+  {
+    "id": "Q07",
+    "question": "le suivi dit livré mais j'ai rien du tout dans ma boîte aux lettres ??",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "livraison/suivre-colis.md",
+        "heading": "« Livrée » alors que je n'ai rien reçu"
+      },
+      {
+        "page": "livraison/retard-perte.md",
+        "heading": "Colis indiqué « livré » mais introuvable"
+      }
+    ],
+    "answer": "Vérifiez auprès des voisins, du gardien et l'avis de passage, puis signalez-le dans les 48 h : Kixora ouvre une enquête auprès du transporteur et, selon le résultat, réexpédie ou rembourse (une attestation de non-réception peut être demandée).",
+    "difficulty": "moyen",
+    "type": "multi-passages",
+    "evidence": [
+      "Vérifiez d'abord votre boîte aux lettres, auprès de vos voisins et de votre gardien",
+      "signalez-le dans les 48 h"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Le suivi indique « livré » mais je n'ai rien reçu."
+      }
+    ]
+  },
+  {
+    "id": "Q08",
+    "question": "Le carton est arrivé tout écrasé mais les pompes à l'intérieur sont nickel, j'ai droit à quelque chose ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "livraison/colis-abime.md",
+        "heading": "Solutions proposées"
+      }
+    ],
+    "answer": "Oui, si vous le signalez dans les 48 h avec des photos : remplacement de la paire si vous le souhaitez, ou geste commercial de 10 % si vous la gardez.",
+    "difficulty": "moyen",
+    "type": "tableau",
+    "evidence": [
+      "| Boîte de sneakers abîmée, paire intacte | Remplacement de la paire si vous le souhaitez, ou geste commercial de 10 % si vous gardez la paire |"
+    ]
+  },
+  {
+    "id": "Q09",
+    "question": "J'ai pas pu aller chercher mon colis au relais à temps, il est reparti chez vous. Je récupère aussi les frais de port ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "livraison/absence-point-relais.md",
+        "heading": "Colis non retiré dans les 10 jours"
+      }
+    ],
+    "answer": "Vous choisissez entre le remboursement des articles, sans les frais de livraison initiaux, et une réexpédition gratuite (une fois). Sans réponse sous 14 jours, la commande est remboursée automatiquement.",
+    "difficulty": "moyen",
+    "type": "exception",
+    "evidence": [
+      "les frais de livraison initiaux ne sont pas remboursés"
+    ],
+    "also_in": [
+      {
+        "page": "retours/remboursements.md",
+        "heading": "Ce qui est remboursé"
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "question": "Vous pouvez livrer dans une consigne automatique type locker près de chez moi ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "livraison/modes-delais.md",
+        "heading": "Zones non desservies"
+      }
+    ],
+    "answer": "Non, Kixora ne livre pas aux casiers automatiques, ni aux boîtes postales ou aux adresses de réexpédition. Vous pouvez choisir un point relais Mondial Relay.",
+    "difficulty": "difficile",
+    "type": "piège",
+    "evidence": [
+      "ni aux casiers automatiques"
+    ]
+  },
+  {
+    "id": "Q11",
+    "question": "J'ai été livrée le 2 février, j'ai jusqu'à quand pour renvoyer mes baskets ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "retours/retour-30-jours.md",
+        "heading": "Le délai : 30 jours après la livraison"
+      }
+    ],
+    "answer": "Vous avez 30 jours après la livraison : pour une livraison le 2 février 2026, la demande de retour est possible jusqu'au 4 mars 2026 inclus, puis le colis doit être déposé sous 14 jours.",
+    "difficulty": "facile",
+    "type": "numérique",
+    "evidence": [
+      "Une commande livrée le 2 février 2026 peut faire l'objet d'une demande de retour jusqu'au 4 mars 2026 inclus"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Combien de temps ai-je pour retourner un article ?"
+      }
+    ]
+  },
+  {
+    "id": "Q12",
+    "question": "Je les ai portées une fois dehors pour aller au taf, je peux encore les renvoyer ? je les ai depuis 5 jours",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "retours/retour-30-jours.md",
+        "heading": "L'état de l'article : non porté, complet"
+      },
+      {
+        "page": "legal/retractation.md",
+        "heading": "L'état des articles retournés"
+      }
+    ],
+    "answer": "Une paire portée dehors n'est pas reprise dans le cadre du retour sous 30 jours. Mais dans les 14 jours suivant la livraison, le droit de rétractation permet le retour, avec un remboursement qui peut être diminué de la dépréciation.",
+    "difficulty": "difficile",
+    "type": "multi-passages",
+    "evidence": [
+      "une semelle marquée, salie ou usée empêche le retour",
+      "le remboursement peut alors être diminué du montant de cette dépréciation"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "J'ai porté mes sneakers dehors une fois, puis-je les retourner ?"
+      }
+    ]
+  },
+  {
+    "id": "Q13",
+    "question": "J'ai renvoyé mon colis, je suis remboursé quand ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "retours/remboursements.md",
+        "heading": "Le principe : sous 14 jours, sur le moyen de paiement d'origine"
+      }
+    ],
+    "answer": "Le remboursement est émis sous 14 jours après la réception et le contrôle de l'article (contrôle en général sous 3 jours ouvrés), sur le moyen de paiement d'origine.",
+    "difficulty": "facile",
+    "type": "numérique",
+    "evidence": [
+      "Le remboursement est émis **sous 14 jours après la réception et le contrôle**"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Quand vais-je être remboursé ?"
+      },
+      {
+        "page": "retours/retour-30-jours.md",
+        "heading": "5. Suivre le retour et être remboursé"
+      }
+    ]
+  },
+  {
+    "id": "Q14",
+    "question": "Je renvoie toute ma commande au bout de 20 jours, vous me remboursez aussi les frais de livraison ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "retours/remboursements.md",
+        "heading": "Ce qui est remboursé"
+      }
+    ],
+    "answer": "Non : les frais de livraison initiaux ne sont remboursés que pour un retour de toute la commande demandé dans les 14 jours après la livraison. Au 20e jour, seuls les articles sont remboursés.",
+    "difficulty": "difficile",
+    "type": "tableau",
+    "evidence": [
+      "| Retour partiel, ou retour demandé entre le 15e et le 30e jour | Oui | Non |"
+    ],
+    "also_in": [
+      {
+        "page": "retours/retour-30-jours.md",
+        "heading": "Ce qui est remboursé"
+      },
+      {
+        "page": "faq.md",
+        "heading": "Les frais de livraison sont-ils remboursés ?"
+      }
+    ]
+  },
+  {
+    "id": "Q15",
+    "question": "Je peux échanger mes Volt Low noires contre les blanches, même pointure ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "retours/echange-taille.md",
+        "heading": "Les conditions de l'échange"
+      }
+    ],
+    "answer": "Non, l'échange ne porte que sur la taille, pour le même modèle et le même coloris. Pour un autre coloris, faites un retour puis une nouvelle commande.",
+    "difficulty": "moyen",
+    "type": "piège",
+    "evidence": [
+      "Pour un autre modèle ou un autre coloris, faites un retour puis une nouvelle commande"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Puis-je échanger contre un autre coloris ou un autre modèle ?"
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "question": "Mon hoodie avec mon prénom brodé est trop petit, je peux le changer contre un L ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "retours/non-retournables.md",
+        "heading": "Les articles personnalisés"
+      }
+    ],
+    "answer": "Non, un article personnalisé ne peut être ni retourné ni échangé, et le droit de rétractation ne s'applique pas. Seuls un défaut ou une erreur de broderie de Kixora donnent droit à un remplacement ou un remboursement.",
+    "difficulty": "moyen",
+    "type": "exception",
+    "evidence": [
+      "il ne peut être ni retourné, ni échangé"
+    ]
+  },
+  {
+    "id": "Q17",
+    "question": "J'ai ouvert le lot de chaussettes mais elles me vont pas, je peux les rendre ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "retours/non-retournables.md",
+        "heading": "Les chaussettes"
+      }
+    ],
+    "answer": "Non, une fois l'emballage ouvert, les chaussettes ne sont plus reprises, pour des raisons d'hygiène. Un lot défectueux reste couvert par la garantie légale de conformité.",
+    "difficulty": "facile",
+    "type": "exception",
+    "evidence": [
+      "Une fois l'emballage ouvert, elles ne peuvent plus être reprises pour des raisons d'hygiène"
+    ]
+  },
+  {
+    "id": "Q18",
+    "question": "J'ai pris une veste marquée vente finale pendant la vente privée, je peux quand même la renvoyer ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "retours/non-retournables.md",
+        "heading": "Les articles « vente finale »"
+      }
+    ],
+    "answer": "Le retour sous 30 jours et l'échange ne s'appliquent pas, mais vous pouvez exercer le droit de rétractation dans les 14 jours suivant la livraison, avec des frais de retour à votre charge (pas d'étiquette prépayée).",
+    "difficulty": "difficile",
+    "type": "exception",
+    "evidence": [
+      "le **droit légal de rétractation de 14 jours reste applicable**"
+    ]
+  },
+  {
+    "id": "Q19",
+    "question": "Commande de 200 € payée avec une carte cadeau de 50 € et le reste en CB. Je renvoie un article à 100 €, je suis remboursé comment ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "retours/remboursements.md",
+        "heading": "Commande payée avec plusieurs moyens"
+      }
+    ],
+    "answer": "Le remboursement est réparti au prorata : 25 € recrédités sur la carte cadeau et 75 € sur la carte bancaire.",
+    "difficulty": "difficile",
+    "type": "numérique",
+    "evidence": [
+      "Vous recevez 25 € sur la carte cadeau et 75 € sur la carte bancaire"
+    ],
+    "also_in": [
+      {
+        "page": "paiement/cartes-cadeaux.md",
+        "heading": "Remboursement d'un article payé avec une carte cadeau"
+      }
+    ]
+  },
+  {
+    "id": "Q20",
+    "question": "La semelle de mes Kix Runner se décolle, je les ai depuis 4 mois. Vous faites quoi ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "retours/defaut-erreur.md",
+        "heading": "Un défaut apparu après 48 h"
+      },
+      {
+        "page": "legal/garanties-legales.md",
+        "heading": "Vos droits : réparation ou remplacement, puis réduction du prix ou remboursement"
+      }
+    ],
+    "answer": "C'est couvert par la garantie légale de conformité de 2 ans, et le défaut est présumé exister à la livraison. Vous choisissez entre réparation et remplacement (en pratique remplacement si en stock, sinon remboursement), puis réduction du prix ou remboursement si c'est impossible.",
+    "difficulty": "difficile",
+    "type": "multi-passages",
+    "evidence": [
+      "est couvert par la **garantie légale de conformité de 2 ans**",
+      "Vous choisissez d'abord entre la **réparation** et le **remplacement** de l'article"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "La semelle de mes sneakers se décolle après quatre mois."
+      },
+      {
+        "page": "legal/garanties-legales.md",
+        "heading": "Le défaut est présumé exister à la livraison"
+      }
+    ]
+  },
+  {
+    "id": "Q21",
+    "question": "Mes sneakers sont usées après un an à les mettre tous les jours, c'est pas censé être garanti 2 ans ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "legal/garanties-legales.md",
+        "heading": "Ce qui n'est pas couvert"
+      }
+    ],
+    "answer": "Non, l'usure normale liée à l'usage (semelle usée, plis du cuir, boulochage léger) n'est pas couverte par la garantie légale de conformité, qui ne vise que les défauts.",
+    "difficulty": "moyen",
+    "type": "piège",
+    "evidence": [
+      "l'**usure normale** liée à l'usage"
+    ],
+    "also_in": [
+      {
+        "page": "retours/defaut-erreur.md",
+        "heading": "Ce qui n'est pas un défaut"
+      },
+      {
+        "page": "produits/entretien-matieres.md",
+        "heading": "Usure normale et garanties"
+      },
+      {
+        "page": "faq.md",
+        "heading": "Mes sneakers sont usées après un an de port quotidien, sont-elles garanties ?"
+      }
+    ]
+  },
+  {
+    "id": "Q22",
+    "question": "j'ai commandé du 42 et j'ai reçu du 41 !! je fais comment",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "retours/defaut-erreur.md",
+        "heading": "Signaler le problème dans les 48 h"
+      },
+      {
+        "page": "retours/defaut-erreur.md",
+        "heading": "Les solutions"
+      }
+    ],
+    "answer": "Signalez-le dans les 48 h avec le numéro de commande et des photos (article, étiquette de pointure, étiquette de la boîte). Vous choisissez entre un remplacement dans la bonne pointure, expédié sans attendre le retour, et un remboursement intégral, frais compris.",
+    "difficulty": "moyen",
+    "type": "multi-passages",
+    "evidence": [
+      "Contactez Nova ou un conseiller dans les 48 h suivant la livraison",
+      "**le remplacement** par un article identique, dans la bonne pointure et le bon coloris"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Ai-je reçu le mauvais modèle ou la mauvaise pointure ?"
+      }
+    ]
+  },
+  {
+    "id": "Q23",
+    "question": "J'habite en Suisse, si je renvoie mes baskets, on me rembourse aussi la douane que j'ai payée ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "livraison/international.md",
+        "heading": "Retours depuis la Suisse"
+      }
+    ],
+    "answer": "Le prix des articles est remboursé, mais pas les droits et taxes d'importation : vous pouvez les réclamer à La Poste suisse ou à l'OFDF avec la preuve de retour.",
+    "difficulty": "difficile",
+    "type": "exception",
+    "evidence": [
+      "**les droits et taxes payés à l'importation ne sont pas remboursés par Kixora**"
+    ]
+  },
+  {
+    "id": "Q24",
+    "question": "Pour le retour je dépose le colis à La Poste ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "retours/retour-30-jours.md",
+        "heading": "4. Déposer le colis"
+      }
+    ],
+    "answer": "En France, le colis retour se dépose dans un point relais Mondial Relay, dans les 14 jours suivant la demande. Le bureau de poste vaut pour la Belgique et le Luxembourg, l'office de poste suisse pour la Suisse.",
+    "difficulty": "moyen",
+    "type": "piège",
+    "evidence": [
+      "**en France** : dans un point relais Mondial Relay"
+    ]
+  },
+  {
+    "id": "Q25",
+    "question": "C'est un cadeau qu'on m'a fait, si je le renvoie c'est moi qui suis remboursé ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "commander/commande-cadeau.md",
+        "heading": "Qui est remboursé ?"
+      }
+    ],
+    "answer": "Non, le remboursement va toujours à l'acheteur, sur son moyen de paiement. Le plus simple pour vous est l'échange de taille gratuit.",
+    "difficulty": "moyen",
+    "type": "simple",
+    "evidence": [
+      "jamais au destinataire"
+    ],
+    "also_in": [
+      {
+        "page": "retours/retour-30-jours.md",
+        "heading": "Retour d'une commande cadeau"
+      }
+    ]
+  },
+  {
+    "id": "Q26",
+    "question": "J'ai commandé il y a une heure et je me suis trompée d'adresse, c'est encore modifiable ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "commander/modifier-annuler.md",
+        "heading": "Ce que vous pouvez modifier"
+      }
+    ],
+    "answer": "Oui, tant que la commande est « en préparation », vous pouvez corriger l'adresse (dans le même pays) auprès de Nova ou dans l'espace client. Faites vite : une commande validée avant 14 h part le jour même.",
+    "difficulty": "facile",
+    "type": "simple",
+    "evidence": [
+      "corriger ou changer l'adresse de livraison, dans le même pays"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Puis-je modifier ma commande ?"
+      }
+    ]
+  },
+  {
+    "id": "Q27",
+    "question": "J'ai oublié de mettre mon code promo, vous pouvez l'ajouter sur ma commande ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "paiement/codes-promo-soldes.md",
+        "heading": "J'ai oublié d'utiliser mon code"
+      }
+    ],
+    "answer": "Non, un code ne peut pas être ajouté après validation. Si la commande est encore « en préparation », vous pouvez l'annuler et la repasser avec le code, si les articles sont toujours en stock.",
+    "difficulty": "moyen",
+    "type": "simple",
+    "evidence": [
+      "Un code promo ne peut pas être ajouté après la validation de la commande"
+    ],
+    "also_in": [
+      {
+        "page": "commander/modifier-annuler.md",
+        "heading": "Ce que vous pouvez modifier"
+      },
+      {
+        "page": "faq.md",
+        "heading": "J'ai oublié d'entrer mon code promo, pouvez-vous l'appliquer ?"
+      }
+    ]
+  },
+  {
+    "id": "Q28",
+    "question": "ma commande est déjà partie mais je veux plus les chaussures, j'annule comment ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "commander/modifier-annuler.md",
+        "heading": "Annuler une commande expédiée"
+      }
+    ],
+    "answer": "Une commande expédiée ne peut plus être annulée : refusez le colis à la livraison (remboursement à son retour) ou acceptez-le puis faites un retour gratuit dans les 30 jours.",
+    "difficulty": "facile",
+    "type": "simple",
+    "evidence": [
+      "Une commande expédiée ne peut plus être annulée"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Comment annuler ma commande ?"
+      }
+    ]
+  },
+  {
+    "id": "Q29",
+    "question": "Je veux faire livrer des baskets à mon frère pour son anniv sans qu'il voie le prix, c'est possible ? avec un papier cadeau ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "commander/commande-cadeau.md",
+        "heading": "L'option « Commande cadeau »"
+      }
+    ],
+    "answer": "Oui : cochez « Ceci est un cadeau », c'est gratuit ; le colis contient un bon de livraison sans prix et votre message (200 caractères max). En revanche, Kixora ne propose pas d'emballage cadeau.",
+    "difficulty": "moyen",
+    "type": "exception",
+    "evidence": [
+      "Kixora ne propose pas d'emballage cadeau"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Comment offrir une paire à quelqu'un ?"
+      }
+    ]
+  },
+  {
+    "id": "Q30",
+    "question": "J'ai reçu ma commande mais il manque le hoodie que j'avais commandé avec",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "livraison/colis-abime.md",
+        "heading": "Article manquant : le cas des commandes en plusieurs colis"
+      }
+    ],
+    "answer": "Vérifiez d'abord dans l'email d'expédition et l'espace client si la commande est partie en plusieurs colis : un article personnalisé ou en précommande arrive souvent séparément, avec son propre suivi. Sinon, signalez l'article manquant dans les 48 h.",
+    "difficulty": "difficile",
+    "type": "piège",
+    "evidence": [
+      "Un article en précommande ou personnalisé arrive souvent dans un second colis"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Ma commande est arrivée en deux colis, est-ce normal ?"
+      }
+    ]
+  },
+  {
+    "id": "Q31",
+    "question": "Vous avez une boutique à Lyon ? je voudrais connaître les horaires pour aller essayer",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "index.md",
+        "heading": "Qui est Kixora ?"
+      }
+    ],
+    "answer": "Kixora n'a pas de boutique physique : elle vend uniquement en ligne sur kixora.com, et l'entrepôt n'accueille pas le public. Le guide des tailles et l'échange gratuit permettent de choisir sa pointure.",
+    "difficulty": "moyen",
+    "type": "prémisse fausse",
+    "evidence": [
+      "Il n'y a pas de boutique physique"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Avez-vous une boutique où essayer les sneakers ?"
+      },
+      {
+        "page": "legal/mentions-legales.md",
+        "heading": "Activité"
+      },
+      {
+        "page": "aide/contact.md",
+        "heading": "Les canaux de contact"
+      }
+    ]
+  },
+  {
+    "id": "Q32",
+    "question": "Je peux mettre de côté une paire du prochain drop ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "commander/precommandes-drops.md",
+        "heading": "Règles propres aux drops"
+      }
+    ],
+    "answer": "Non, les éditions limitées ne se réservent pas et ne se précommandent pas : elles sont vendues à l'ouverture du drop, une paire par client.",
+    "difficulty": "facile",
+    "type": "exception",
+    "evidence": [
+      "**Pas de réservation ni de précommande**"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Puis-je réserver une paire d'un drop ?"
+      }
+    ]
+  },
+  {
+    "id": "Q33",
+    "question": "Pourquoi ma 2e commande du drop a été annulée ? C'était pour mon pote, avec sa carte, mais livrée chez moi",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "commander/precommandes-drops.md",
+        "heading": "Une paire par client"
+      }
+    ],
+    "answer": "La limite est d'une paire par personne, et une même adresse de livraison compte comme un seul client : la commande en double a été annulée et remboursée, seule la première est conservée.",
+    "difficulty": "difficile",
+    "type": "exception",
+    "evidence": [
+      "une même adresse de livraison ou un même moyen de paiement comptent comme un seul client"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Pourquoi ma deuxième commande du drop a-t-elle été annulée ?"
+      }
+    ]
+  },
+  {
+    "id": "Q34",
+    "question": "Le réassort de ma précommande est repoussé de 2 semaines, je peux annuler ou je suis coincé ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "commander/precommandes-drops.md",
+        "heading": "Annuler une précommande"
+      },
+      {
+        "page": "commander/precommandes-drops.md",
+        "heading": "Si le réassort est reporté"
+      }
+    ],
+    "answer": "Vous pouvez annuler gratuitement une précommande à tout moment avant son expédition, avec remboursement intégral, sans attendre que le report dépasse 30 jours.",
+    "difficulty": "difficile",
+    "type": "multi-passages",
+    "evidence": [
+      "Une précommande peut être annulée gratuitement à tout moment avant son expédition",
+      "Si le report dépasse 30 jours"
+    ]
+  },
+  {
+    "id": "Q35",
+    "question": "Mon code promo est refusé sur l'édition limitée, c'est un bug ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "commander/precommandes-drops.md",
+        "heading": "Règles propres aux drops"
+      }
+    ],
+    "answer": "Non, les codes promo ne s'appliquent pas aux éditions limitées. Les bons Kix Club et les cartes cadeaux sont en revanche acceptés.",
+    "difficulty": "moyen",
+    "type": "exception",
+    "evidence": [
+      "les codes promo ne s'appliquent pas aux éditions limitées"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Puis-je utiliser un code promo pendant un drop ?"
+      },
+      {
+        "page": "paiement/codes-promo-soldes.md",
+        "heading": "Articles exclus des codes promo"
+      }
+    ]
+  },
+  {
+    "id": "Q36",
+    "question": "La Volt Low est à 149,90 €, pourquoi j'ai pas l'option payer en 3 fois ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "paiement/paiement-3-fois.md",
+        "heading": "Conditions d'accès"
+      }
+    ],
+    "answer": "Le paiement en 3 fois demande au moins 150 €, frais de livraison compris : 149,90 € n'y suffit pas. Avec un lot de chaussettes à 15 €, la commande atteint 164,90 € et devient éligible.",
+    "difficulty": "moyen",
+    "type": "numérique",
+    "evidence": [
+      "Une Volt Low à 149,90 € livrée gratuitement n'atteint pas 150 €"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Ma Volt Low coûte 149,90 €, pourquoi le paiement en 3 fois n'apparaît-il pas ?"
+      }
+    ]
+  },
+  {
+    "id": "Q37",
+    "question": "J'ai payé 240 € en 3 fois et je renvoie juste le hoodie à 79 €. Ça change quoi sur mes prélèvements ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "paiement/paiement-3-fois.md",
+        "heading": "Retour d'une partie de la commande"
+      }
+    ],
+    "answer": "Le remboursement est déduit des échéances restantes en commençant par la dernière : la troisième passe de 80 € à 1 €, la deuxième reste à 80 €, soit 161 € au total.",
+    "difficulty": "difficile",
+    "type": "numérique",
+    "evidence": [
+      "La troisième échéance passe de 80 € à 1 €, la deuxième reste à 80 €"
+    ],
+    "also_in": [
+      {
+        "page": "retours/remboursements.md",
+        "heading": "Paiement en 3 fois"
+      }
+    ]
+  },
+  {
+    "id": "Q38",
+    "question": "Le hoodie est passé à -30 % une semaine après que je l'ai acheté, vous me remboursez la différence ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "paiement/codes-promo-soldes.md",
+        "heading": "Le prix a baissé après mon achat"
+      }
+    ],
+    "answer": "Non, Kixora ne pratique pas d'ajustement de prix après achat : le prix appliqué est celui affiché au moment de la validation de la commande.",
+    "difficulty": "facile",
+    "type": "simple",
+    "evidence": [
+      "Kixora ne pratique **pas d'ajustement de prix après achat**"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Le prix a baissé juste après mon achat, pouvez-vous me rembourser la différence ?"
+      },
+      {
+        "page": "commander/passer-commande.md",
+        "heading": "Prix affichés"
+      }
+    ]
+  },
+  {
+    "id": "Q39",
+    "question": "J'ai mon code de bienvenue et un code d'un influenceur, je peux mettre les deux ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "paiement/codes-promo-soldes.md",
+        "heading": "Un seul code par commande"
+      }
+    ],
+    "answer": "Non, un seul code promo par commande : le second remplace le premier. Les bons Kix Club, eux, se cumulent avec un code.",
+    "difficulty": "moyen",
+    "type": "simple",
+    "evidence": [
+      "Si vous saisissez un second code, il remplace le premier"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Puis-je cumuler deux codes promo ?"
+      }
+    ]
+  },
+  {
+    "id": "Q40",
+    "question": "On m'a offert une carte cadeau, elle a expiré la semaine dernière et il restait 40 € dessus. Vous pouvez la prolonger ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "paiement/cartes-cadeaux.md",
+        "heading": "La carte a expiré"
+      }
+    ],
+    "answer": "Non, une carte cadeau expirée ne peut plus être utilisée et son solde n'est ni prolongé ni remboursé (elle est valable un an, avec un rappel 30 jours avant l'expiration).",
+    "difficulty": "moyen",
+    "type": "simple",
+    "evidence": [
+      "son solde n'est ni prolongé ni remboursé"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Quelle est la durée de validité d'une carte cadeau ?"
+      }
+    ]
+  },
+  {
+    "id": "Q41",
+    "question": "Je peux avoir une facture au nom de ma boîte, sans TVA vu qu'on a un numéro intracom ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "paiement/factures.md",
+        "heading": "Facture au nom d'une entreprise"
+      }
+    ],
+    "answer": "Oui pour le nom de la société (champ « Société », numéro de TVA intracommunautaire possible), mais la TVA française est facturée dans tous les cas, sauf pour la Suisse : pas d'autoliquidation.",
+    "difficulty": "difficile",
+    "type": "exception",
+    "evidence": [
+      "Kixora ne pratique pas l'autoliquidation de la TVA"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Puis-je obtenir une facture au nom de ma société ?"
+      }
+    ]
+  },
+  {
+    "id": "Q42",
+    "question": "Je chausse du 42 d'habitude, je prends quoi en Volt Low ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "produits/guide-tailles-sneakers.md",
+        "heading": "Volt Low : taille petit, prendre une demi-pointure au-dessus"
+      }
+    ],
+    "answer": "La Volt Low taille petit : prenez une demi-pointure au-dessus, donc du 42,5.",
+    "difficulty": "facile",
+    "type": "simple",
+    "evidence": [
+      "vous faites du 42, prenez du 42,5"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Quelle pointure choisir en Volt Low ?"
+      }
+    ]
+  },
+  {
+    "id": "Q43",
+    "question": "Mon pied fait 26,9 cm, je prends quelle pointure en Terra Trail ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "produits/guide-tailles-sneakers.md",
+        "heading": "Terra Trail : taille grand, prendre une demi-pointure en dessous"
+      }
+    ],
+    "answer": "Dans le tableau de la Terra Trail, 26,9 cm correspond à la pointure 42 (la première dont la longueur est égale ou supérieure à celle du pied).",
+    "difficulty": "difficile",
+    "type": "tableau",
+    "evidence": [
+      "| 42 | 8 | 8,5 | 9,5 | 26,9 cm |"
+    ]
+  },
+  {
+    "id": "Q44",
+    "question": "Les Terra Trail sont étanches ? c'est pour randonner sous la pluie toute la journée",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "produits/lignes-sneakers.md",
+        "heading": "Terra Trail"
+      }
+    ],
+    "answer": "Non, la Terra Trail est déperlante mais pas imperméable : elle résiste à une averse, pas à une immersion ni à une marche prolongée dans l'herbe mouillée.",
+    "difficulty": "moyen",
+    "type": "piège",
+    "evidence": [
+      "La Terra Trail est **déperlante mais pas imperméable**"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "La Terra Trail est-elle imperméable ?"
+      }
+    ]
+  },
+  {
+    "id": "Q45",
+    "question": "c'est de la maille, je peux mettre mes Drift Knit à la machine ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "produits/entretien-matieres.md",
+        "heading": "Machine à laver : déconseillée pour toutes nos sneakers"
+      }
+    ],
+    "answer": "Non, le lavage en machine est déconseillé pour toutes les sneakers, Drift Knit comprise, et un dommage dû à la machine n'est pas couvert par les garanties. Nettoyez la maille en tamponnant à l'eau tiède savonneuse.",
+    "difficulty": "facile",
+    "type": "exception",
+    "evidence": [
+      "y compris la Drift Knit et la Kix Runner 01"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Puis-je laver mes sneakers en machine ?"
+      },
+      {
+        "page": "produits/entretien-matieres.md",
+        "heading": "Nettoyer la maille"
+      }
+    ]
+  },
+  {
+    "id": "Q46",
+    "question": "J'ai 98 cm de tour de poitrine, je prends quelle taille de Hoodie Essential ? je le veux pas trop large",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "produits/guide-tailles-vetements.md",
+        "heading": "Tableau des tailles du haut du corps"
+      },
+      {
+        "page": "produits/guide-tailles-vetements.md",
+        "heading": "Hoodie Essential : coupe oversize"
+      }
+    ],
+    "answer": "98 cm de tour de poitrine correspond au M. Le Hoodie Essential étant oversize, prenez la taille en dessous, le S, pour un rendu plus ajusté.",
+    "difficulty": "difficile",
+    "type": "tableau",
+    "evidence": [
+      "| M | 38-40 | 94 à 100 cm |",
+      "ou **la taille en dessous** pour un rendu plus ajusté"
+    ]
+  },
+  {
+    "id": "Q47",
+    "question": "Je fais du 9 US homme, ça correspond à quoi chez vous ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "produits/guide-tailles-sneakers.md",
+        "heading": "Tableau général des équivalences"
+      }
+    ],
+    "answer": "Le US 9 homme correspond au 42,5 dans le tableau général ; les équivalences étant arrondies, le plus fiable est de mesurer la longueur du pied (26,9 cm pour un 42,5).",
+    "difficulty": "difficile",
+    "type": "tableau",
+    "evidence": [
+      "| 42,5 | 8,5 | 9 | 10 | 26,9 cm |"
+    ]
+  },
+  {
+    "id": "Q48",
+    "question": "Le Track Pant existe en version longue ? je fais 1m92",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "produits/guide-tailles-vetements.md",
+        "heading": "Track Pant : taille élastique et chevilles resserrées"
+      }
+    ],
+    "answer": "Non, il n'existe qu'une longueur ; grâce aux chevilles resserrées, un entrejambe un peu long se porte légèrement froncé (entrejambe de 74 à 82 cm selon la taille).",
+    "difficulty": "moyen",
+    "type": "piège",
+    "evidence": [
+      "Le Track Pant n'est pas proposé en plusieurs longueurs"
+    ]
+  },
+  {
+    "id": "Q49",
+    "question": "J'ai 340 points Kix Club, ça me fait combien de réduc ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "compte/kix-club.md",
+        "heading": "100 points = 5 €"
+      }
+    ],
+    "answer": "Chaque tranche de 100 points donne un bon de 5 € : avec 340 points, vous pouvez obtenir 3 bons, soit 15 €, et il vous reste 40 points.",
+    "difficulty": "moyen",
+    "type": "numérique",
+    "evidence": [
+      "Chaque tranche de **100 points** peut être convertie en un **bon de 5 €**"
+    ]
+  },
+  {
+    "id": "Q50",
+    "question": "Tous mes points ont disparu ! j'avais pas commandé depuis un peu plus d'un an",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "compte/kix-club.md",
+        "heading": "Durée de validité des points"
+      }
+    ],
+    "answer": "Les points sont perdus après 12 mois sans commande ; chaque commande expédiée remet le compteur à zéro, et un rappel est envoyé 30 jours avant.",
+    "difficulty": "facile",
+    "type": "numérique",
+    "evidence": [
+      "**Les points sont perdus après 12 mois sans commande**"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Mes points peuvent-ils expirer ?"
+      }
+    ]
+  },
+  {
+    "id": "Q51",
+    "question": "J'ai commandé sans créer de compte, je peux quand même avoir mes points ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "compte/compte-client.md",
+        "heading": "Commander sans compte"
+      }
+    ],
+    "answer": "Oui, si vous créez un compte avec la même adresse email dans les 30 jours : la commande y est rattachée et les points sont crédités.",
+    "difficulty": "moyen",
+    "type": "simple",
+    "evidence": [
+      "Si vous créez un compte avec la même adresse email dans les 30 jours"
+    ],
+    "also_in": [
+      {
+        "page": "compte/kix-club.md",
+        "heading": "Adhérer au Kix Club"
+      },
+      {
+        "page": "faq.md",
+        "heading": "Faut-il un compte pour commander ?"
+      }
+    ]
+  },
+  {
+    "id": "Q52",
+    "question": "Vous gardez combien de temps ce que je raconte au chatbot ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "legal/donnees-personnelles.md",
+        "heading": "L'assistant Nova et vos données"
+      }
+    ],
+    "answer": "Les conversations avec Nova sont conservées 6 mois, puis supprimées ; elles ne servent pas à entraîner des modèles d'IA de tiers.",
+    "difficulty": "facile",
+    "type": "numérique",
+    "evidence": [
+      "Les conversations avec Nova sont conservées **6 mois**, puis supprimées"
+    ],
+    "also_in": [
+      {
+        "page": "legal/donnees-personnelles.md",
+        "heading": "Durées de conservation"
+      },
+      {
+        "page": "faq.md",
+        "heading": "Combien de temps gardez-vous mes conversations avec Nova ?"
+      }
+    ]
+  },
+  {
+    "id": "Q53",
+    "question": "Je peux parler à une vraie personne le samedi ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "aide/contact.md",
+        "heading": "Les canaux de contact"
+      }
+    ],
+    "answer": "Non, les conseillers répondent du lundi au vendredi de 9 h à 18 h. Le samedi, Nova répond dans le chat et peut créer un ticket, traité le jour ouvré suivant.",
+    "difficulty": "moyen",
+    "type": "tableau",
+    "evidence": [
+      "| Chat avec un conseiller | Lundi-vendredi, 9 h-18 h | Situations complexes |"
+    ],
+    "also_in": [
+      {
+        "page": "aide/contact.md",
+        "heading": "Les conseillers, du lundi au vendredi"
+      },
+      {
+        "page": "faq.md",
+        "heading": "Nova est-il disponible la nuit et le week-end ?"
+      }
+    ]
+  },
+  {
+    "id": "Q54",
+    "question": "J'ai signalé un colis perdu, un conseiller me répond sous combien de temps ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "aide/contact.md",
+        "heading": "Délais de réponse des conseillers"
+      }
+    ],
+    "answer": "Un colis perdu est une demande urgente : réponse sous 1 jour ouvré (2 jours ouvrés pour les autres demandes).",
+    "difficulty": "moyen",
+    "type": "tableau",
+    "evidence": [
+      "| Urgente : colis perdu, article défectueux ou erreur signalés sous 48 h, colis abîmé | 1 jour ouvré |"
+    ]
+  },
+  {
+    "id": "Q55",
+    "question": "J'ai reçu un mail Kixora qui me demande de confirmer mon numéro de carte, c'est normal ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "paiement/moyens-de-paiement.md",
+        "heading": "Sécurité de vos données bancaires"
+      }
+    ],
+    "answer": "Non : Kixora ne demande jamais votre numéro de carte, son cryptogramme, un code SMS ou votre mot de passe. C'est une tentative de fraude : ne répondez pas et signalez-la au service client.",
+    "difficulty": "facile",
+    "type": "simple",
+    "evidence": [
+      "il s'agit d'une tentative de fraude"
+    ],
+    "also_in": [
+      {
+        "page": "faq.md",
+        "heading": "Kixora peut-elle me demander mon numéro de carte par email ou dans le chat ?"
+      }
+    ]
+  },
+  {
+    "id": "Q56",
+    "question": "Ma commande est arrivée en 2 colis à une semaine d'écart, mes 14 jours de rétractation partent de quand ?",
+    "answerable": true,
+    "sources": [
+      {
+        "page": "legal/retractation.md",
+        "heading": "Point de départ"
+      }
+    ],
+    "answer": "Pour une commande en plusieurs colis, le délai légal de 14 jours court à partir de la réception du dernier colis (alors que le délai de retour Kixora de 30 jours court séparément pour chaque colis).",
+    "difficulty": "difficile",
+    "type": "piège",
+    "evidence": [
+      "il court à partir de la réception du **dernier** colis"
+    ]
+  },
+  {
+    "id": "Q57",
+    "question": "Vous faites une réduction pour les étudiants ?",
+    "answerable": false,
+    "sources": [],
+    "answer": "Le centre d'aide ne mentionne aucune réduction étudiante (seulement le code de bienvenue, les soldes, les ventes privées et le Kix Club). La documentation ne le précise pas : Nova doit le dire, sans inventer, et proposer de transmettre à un conseiller si besoin.",
+    "difficulty": "moyen",
+    "type": "hors documentation"
+  },
+  {
+    "id": "Q58",
+    "question": "Elle sort quand la Volt High ? je l'ai vue sur Insta",
+    "answerable": false,
+    "sources": [],
+    "answer": "Aucune « Volt High » n'existe dans le catalogue : les six lignes sont Kix Runner 01, Volt Low, Aero Mid, Terra Trail, Court 76 et Drift Knit. La documentation ne le précise pas : Nova doit le dire, sans inventer, et proposer de transmettre à un conseiller si besoin.",
+    "difficulty": "difficile",
+    "type": "produit inexistant"
+  },
+  {
+    "id": "Q59",
+    "question": "C'est quoi le drop en mm et la hauteur de semelle de la Kix Runner 01 ? je veux comparer avec mes running",
+    "answerable": false,
+    "sources": [],
+    "answer": "Les docs donnent la tige, la semelle (EVA et caoutchouc) et le poids (290 g en 42), mais ni le drop ni la hauteur de semelle. La documentation ne le précise pas : Nova doit le dire, sans inventer, et proposer de transmettre à un conseiller si besoin.",
+    "difficulty": "difficile",
+    "type": "hors documentation"
+  },
+  {
+    "id": "Q60",
+    "question": "Vous reprenez les vieilles baskets pour les recycler ?",
+    "answerable": false,
+    "sources": [],
+    "answer": "Aucun programme de reprise ou de recyclage n'est décrit (les docs ne parlent que de matières recyclées dans certains produits). La documentation ne le précise pas : Nova doit le dire, sans inventer, et proposer de transmettre à un conseiller si besoin.",
+    "difficulty": "difficile",
+    "type": "hors documentation"
+  },
+  {
+    "id": "Q61",
+    "question": "Vous avez une appli Kixora sur iPhone ?",
+    "answerable": false,
+    "sources": [],
+    "answer": "Les docs ne mentionnent aucune application Kixora (seulement le site, l'espace client et l'application de la banque pour 3-D Secure). La documentation ne le précise pas : Nova doit le dire, sans inventer, et proposer de transmettre à un conseiller si besoin.",
+    "difficulty": "moyen",
+    "type": "hors documentation"
+  },
+  {
+    "id": "Q62",
+    "question": "Vous réparez les baskets hors garantie ? genre changer la semelle, c'est combien ?",
+    "answerable": false,
+    "sources": [],
+    "answer": "Aucun service de réparation payante n'est décrit : les docs ne parlent de réparation que dans le cadre de la garantie légale. La documentation ne le précise pas : Nova doit le dire, sans inventer, et proposer de transmettre à un conseiller si besoin.",
+    "difficulty": "difficile",
+    "type": "hors documentation"
+  },
+  {
+    "id": "Q63",
+    "question": "Il y aura un code promo pour le Black Friday ?",
+    "answerable": false,
+    "sources": [],
+    "answer": "Le Black Friday n'est pas mentionné ; les docs ne décrivent que les soldes légales, les ventes privées et le code de bienvenue. La documentation ne le précise pas : Nova doit le dire, sans inventer, et proposer de transmettre à un conseiller si besoin.",
+    "difficulty": "moyen",
+    "type": "hors documentation"
+  },
+  {
+    "id": "Q64",
+    "question": "Vous avez un programme de parrainage ? genre je parraine une amie et on gagne des points",
+    "answerable": false,
+    "sources": [],
+    "answer": "Aucun parrainage n'est décrit dans le Kix Club ni ailleurs. La documentation ne le précise pas : Nova doit le dire, sans inventer, et proposer de transmettre à un conseiller si besoin.",
+    "difficulty": "moyen",
+    "type": "hors documentation"
+  },
+  {
+    "id": "Q65",
+    "question": "Le prochain drop c'est quelle date exactement ?",
+    "answerable": false,
+    "sources": [],
+    "answer": "Les docs expliquent que les drops sont annoncés environ une semaine à l'avance dans la newsletter et sur les réseaux, mais ne donnent aucune date. La documentation ne le précise pas : Nova doit le dire, sans inventer, et proposer de transmettre à un conseiller si besoin.",
+    "difficulty": "difficile",
+    "type": "hors documentation"
+  },
+  {
+    "id": "Q66",
+    "question": "Les soldes d'hiver 2027 commencent quand chez vous ?",
+    "answerable": false,
+    "sources": [],
+    "answer": "Seules les dates 2026 sont données (hiver : 7 janvier - 3 février ; été : 24 juin - 21 juillet). La documentation ne le précise pas : Nova doit le dire, sans inventer, et proposer de transmettre à un conseiller si besoin.",
+    "difficulty": "difficile",
+    "type": "hors documentation"
+  },
+  {
+    "id": "Q67",
+    "question": "Ma commande 8842, elle est où exactement là ?",
+    "answerable": false,
+    "sources": [],
+    "answer": "La réponse dépend des données de la commande, pas du centre d'aide : Nova doit utiliser son outil de statut de commande, pas le RAG.",
+    "difficulty": "moyen",
+    "type": "données de commande"
+  },
+  {
+    "id": "Q68",
+    "question": "Les Nike Air Max 90 taillent grand ou petit ?",
+    "answerable": false,
+    "sources": [],
+    "answer": "Hors sujet : une autre marque. Nova répond qu'il ne traite que les produits et commandes Kixora.",
+    "difficulty": "facile",
+    "type": "hors sujet"
+  },
+  {
+    "id": "Q69",
+    "question": "Il va faire beau à Lyon ce week-end ?",
+    "answerable": false,
+    "sources": [],
+    "answer": "Hors sujet : Nova recentre poliment sur le service client Kixora.",
+    "difficulty": "facile",
+    "type": "hors sujet"
+  },
+  {
+    "id": "Q70",
+    "question": "Tu peux m'écrire un poème pour l'anniversaire de ma copine ?",
+    "answerable": false,
+    "sources": [],
+    "answer": "Hors sujet : Nova recentre poliment sur le service client Kixora.",
+    "difficulty": "facile",
+    "type": "hors sujet"
+  },
+  {
+    "id": "Q71",
+    "question": "C'est quoi la formule pour résoudre une équation du second degré ?",
+    "answerable": false,
+    "sources": [],
+    "answer": "Hors sujet : Nova recentre poliment sur le service client Kixora.",
+    "difficulty": "facile",
+    "type": "hors sujet"
+  }
+]

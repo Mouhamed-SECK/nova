@@ -1,0 +1,77 @@
+site_name: Kixora · Centre d'aide
+site_description: Centre d'aide de Kixora, marque fictive de sneakers et de vêtements créée pour une formation sur l'IA générative.
+site_author: Kixora (marque fictive)
+copyright: Kixora SAS est une entreprise fictive. Toutes les données de ce site sont inventées pour la formation « IA générative ».
+docs_dir: docs
+
+theme:
+  name: material
+  language: fr
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - toc.follow
+  font: false                 # polices servies par le site (charte Kixora), pas de Google Fonts
+  palette:
+    primary: custom
+    accent: custom
+
+extra_css:
+  - stylesheets/kixora.css
+
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+      toc_depth: 3
+
+nav:
+  - Accueil: index.md
+  - Commander:
+      - Passer commande: commander/passer-commande.md
+      - Modifier ou annuler une commande: commander/modifier-annuler.md
+      - Précommandes et drops: commander/precommandes-drops.md
+      - Commande cadeau: commander/commande-cadeau.md
+  - Paiement:
+      - Moyens de paiement: paiement/moyens-de-paiement.md
+      - Paiement en 3 fois sans frais: paiement/paiement-3-fois.md
+      - Codes promo et soldes: paiement/codes-promo-soldes.md
+      - Cartes cadeaux: paiement/cartes-cadeaux.md
+      - Factures et TVA: paiement/factures.md
+  - Livraison:
+      - Modes et délais de livraison: livraison/modes-delais.md
+      - Belgique, Luxembourg et Suisse: livraison/international.md
+      - Suivre son colis: livraison/suivre-colis.md
+      - Colis en retard ou perdu: livraison/retard-perte.md
+      - Colis abîmé ou incomplet: livraison/colis-abime.md
+      - Absence et point relais: livraison/absence-point-relais.md
+  - Retours et remboursements:
+      - Retourner un article sous 30 jours: retours/retour-30-jours.md
+      - Échange de taille: retours/echange-taille.md
+      - Remboursements et délais: retours/remboursements.md
+      - Articles non retournables: retours/non-retournables.md
+      - Article défectueux ou erreur de commande: retours/defaut-erreur.md
+  - Produits:
+      - Les lignes de sneakers: produits/lignes-sneakers.md
+      - Guide des tailles des sneakers: produits/guide-tailles-sneakers.md
+      - Vêtements et accessoires: produits/vetements-accessoires.md
+      - Guide des tailles des vêtements: produits/guide-tailles-vetements.md
+      - Entretien et matières: produits/entretien-matieres.md
+  - Compte et Kix Club:
+      - Mon compte client: compte/compte-client.md
+      - Le programme Kix Club: compte/kix-club.md
+  - Garanties et informations légales:
+      - Garanties légales: legal/garanties-legales.md
+      - Droit de rétractation: legal/retractation.md
+      - Conditions générales de vente: legal/cgv.md
+      - Données personnelles et confidentialité: legal/donnees-personnelles.md
+      - Mentions légales: legal/mentions-legales.md
+  - Aide:
+      - Contacter le service client: aide/contact.md
+      - Questions fréquentes: faq.md

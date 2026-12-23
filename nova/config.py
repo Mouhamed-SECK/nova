@@ -54,3 +54,26 @@ def load_settings(prefix: str = "NOVA") -> Settings:
 # ---------- La mémoire ----------
 MEMORY_BUDGET_TOKENS = 2000      # ce qui part au modèle à chaque tour ; l'historique complet reste en base
 
+# ---------- Les embeddings (étape 5) ----------
+# Choisis sur notre documentation et nos 71 questions (compare_embeddings.py, 06/12) : Gemini Embedding 001 place le bon passage
+# en tête pour 82 % des questions, contre 59 % pour bge-m3, le modèle du lab. Réduit à 768 nombres par vecteur (même résultat
+# qu'à 3 072) : la table reste petite, et pgvector pourra l'indexer quand la documentation grossira (2 000 au plus).
+# Comme pour le LLM, tout se change dans l'environnement, pas dans le code : NOVA_EMBEDDINGS (le fournisseur), NOVA_EMBEDDING_MODEL
+# et NOVA_EMBEDDING_SIZE (le modèle et la taille de ses vecteurs). Par défaut via OpenRouter (la même clé que le modèle) ;
+# version gratuite : bge-m3 chez OVHcloud AI Endpoints, sans clé. Après un changement : python ingest.py --recreer.
+EMBEDDING_PROVIDERS = {
+    #               adresse                                              modèle par défaut               variable de la clé    taille
+    "openrouter": ("https://openrouter.ai/api/v1",                      "google/gemini-embedding-001", "OPENROUTER_API_KEY", 768),
+    "ovhcloud":   ("https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",  "bge-m3",                      None,                 1024),
+}
+
+
+def embedding_settings():
+    """(fournisseur, adresse, modèle, variable de la clé, taille des vecteurs), lus dans l'environnement."""
+    provider = os.environ.get("NOVA_EMBEDDINGS", "openrouter" if os.environ.get("OPENROUTER_API_KEY") else "ovhcloud")
+    if provider not in EMBEDDING_PROVIDERS:
+        raise RuntimeError(f"NOVA_EMBEDDINGS={provider!r} inconnu : choisissez parmi {', '.join(EMBEDDING_PROVIDERS)}.")
+    base_url, model, key_name, size = EMBEDDING_PROVIDERS[provider]
+    model = os.environ.get("NOVA_EMBEDDING_MODEL") or model
+    size = int(os.environ.get("NOVA_EMBEDDING_SIZE") or size)
+    return provider, base_url, model, key_name, size

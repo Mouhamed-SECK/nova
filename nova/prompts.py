@@ -93,5 +93,7 @@ ESCALATION_MESSAGE = ("Un remboursement de ce montant est décidé par un consei
                       "page Contact du centre d'aide : un conseiller vous répond sous 2 jours ouvrés (du lundi au vendredi, de 9 h à 18 h).")
 
 
+# ---------- Étape 5 · Nova sait ----------
+DOCS_PROMPT = ""  # À vous (étape 5) : la consigne qui oblige Nova à répondre à partir des passages, et à dire quand ils ne contiennent pas la réponse
 
 

@@ -1,0 +1,4 @@
+# Les outils de MESURE (pas dans l'image de production) : pip install -r requirements-eval.txt
+-r requirements.txt
+ragas>=0.4,<0.5                    # étape 5 : la fidélité et la précision du contexte (evaluate_ragas.py)
+numpy>=1.26                        # étape 5 : comparer les modèles d'embedding (compare_embeddings.py)

@@ -57,6 +57,16 @@ function addMessage(role, text, { sources = [], stamp = true } = {}) {
   bubble.appendChild(who);
   fillText(bubble, text);
   stack.appendChild(bubble);
+  const seen = new Set(), unique = sources.filter((s) => !seen.has(s.page + s.heading) && seen.add(s.page + s.heading));
+  if (unique.length) {
+    const box = document.createElement("div");
+    box.className = "sources";
+    const label = document.createElement("span");
+    label.textContent = "Sources";
+    box.appendChild(label);
+    for (const s of unique) box.appendChild(sourceLink(s));
+    stack.appendChild(box);
+  }
   const meta = document.createElement("div");
   meta.className = "meta";
   if (stamp) meta.textContent = time();
@@ -67,6 +77,15 @@ function addMessage(role, text, { sources = [], stamp = true } = {}) {
   return li;
 }
 
+function sourceLink(src) {
+  // « retours/retour-30-jours.md » → /aide/retours/retour-30-jours/
+  const a = document.createElement("a");
+  a.href = "/aide/" + src.page.replace(/(index)?\.md$/, "").replace(/\/?$/, "/");
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = `${src.title} · ${src.heading}`;
+  return a;
+}
 
 function addSystem(text) {
   const li = document.createElement("li");

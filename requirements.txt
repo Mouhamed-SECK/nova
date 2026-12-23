@@ -3,6 +3,7 @@ langchain>=1.5,<2
 langchain-openai>=1.7,<2          # tous les fournisseurs passent par l'API compatible OpenAI (OpenRouter, Groq, Anthropic, OpenAI)
 langgraph>=1.2,<2
 langgraph-checkpoint-postgres>=3,<4
+langchain-postgres>=0.0.17,<0.1    # étape 5 : les vecteurs de la documentation (pgvector)
 psycopg[binary,pool]>=3.2,<4
 fastapi>=0.120,<1
 uvicorn[standard]>=0.38,<1

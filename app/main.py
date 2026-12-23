@@ -31,6 +31,7 @@ from app import db
 from nova import agent
 from nova import sizing
 from nova.guardrails import GUARDRAILS, mask
+from nova import rag
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")   # Cloud Run range ces lignes dans Cloud Logging
 logger = logging.getLogger("nova")
@@ -50,7 +51,8 @@ def check_codes():
 async def lifespan(app: FastAPI):
     check_codes()
     app.state.pool = db.open_pool()
-    app.state.nova = agent.build_nova(db.checkpointer(app.state.pool), middleware=GUARDRAILS)
+    app.state.docs = rag.vector_store(rag.engine(db.database_url()))       # étape 5 : la documentation de Kixora
+    app.state.nova = agent.build_nova(db.checkpointer(app.state.pool), middleware=[*GUARDRAILS, rag.docs_middleware(app.state.docs)])
     yield
     app.state.pool.close()
 
@@ -79,6 +81,9 @@ async def unavailable(request: Request, error: Exception):
     return JSONResponse({"detail": "Nova est momentanément indisponible. Réessayez dans une minute."}, status_code=503,
                         headers={"Retry-After": "60"})
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+HELP = Path(__file__).resolve().parent.parent / "docs-kixora" / "site"        # le centre d'aide (mkdocs build), servi sous /aide
+if HELP.exists():
+    app.mount("/aide", StaticFiles(directory=HELP, html=True), name="aide")
 SECRET = os.environ.get("NOVA_SESSION_SECRET", "")
 if len(SECRET) < 32:                       # même en local : un secret connu permettrait de fabriquer le cookie de n'importe quel client
     raise RuntimeError("NOVA_SESSION_SECRET manque (32 caractères au moins) : python -c 'import secrets; print(secrets.token_urlsafe(32))'")
