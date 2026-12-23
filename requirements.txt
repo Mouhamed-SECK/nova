@@ -4,6 +4,7 @@ langchain-openai>=1.7,<2          # tous les fournisseurs passent par l'API comp
 langgraph>=1.2,<2
 langgraph-checkpoint-postgres>=3,<4
 langchain-postgres>=0.0.17,<0.1    # étape 5 : les vecteurs de la documentation (pgvector)
+langchain-mcp-adapters>=0.3,<1     # étape 6 (option) : le ticket Jira par le serveur MCP d'Atlassian
 psycopg[binary,pool]>=3.2,<4
 fastapi>=0.120,<1
 uvicorn[standard]>=0.38,<1

@@ -32,5 +32,32 @@ CREATE TABLE IF NOT EXISTS orders (
 CREATE INDEX IF NOT EXISTS orders_customer ON orders(customer_id);
 
 
+CREATE TABLE IF NOT EXISTS tickets (               -- étape 6 : une demande transmise à un conseiller (copiée dans Jira si configuré)
+    id            bigserial PRIMARY KEY,
+    customer_id   text NOT NULL REFERENCES customers(id),
+    thread_id     text NOT NULL,
+    category      text NOT NULL,
+    urgency       text NOT NULL,
+    summary       text NOT NULL,
+    order_number  text,
+    status        text NOT NULL DEFAULT 'ouvert',  -- ouvert, transmis à un conseiller, résolu
+    external_ref  text,                            -- étape 6 : le ticket Jira, s'il y en a un
+    created_at    timestamptz NOT NULL DEFAULT now()
+);
+-- Un seul ticket non résolu par conversation : deux messages rapprochés ne créent pas deux tickets (la base le garantit, pas le code).
+CREATE UNIQUE INDEX IF NOT EXISTS tickets_one_open ON tickets(thread_id) WHERE status <> 'résolu';
 
+CREATE TABLE IF NOT EXISTS actions (               -- étape 6 : ce que Nova prépare, et ce que le client confirme
+    id            uuid PRIMARY KEY,                -- l'identifiant porté par les boutons Confirmer / Annuler
+    customer_id   text NOT NULL REFERENCES customers(id),
+    kind          text NOT NULL,                   -- retour, échange, commande
+    payload       jsonb NOT NULL,
+    status        text NOT NULL DEFAULT 'préparée' CHECK (status IN ('préparée', 'confirmée', 'annulée', 'expirée')),
+    created_at    timestamptz NOT NULL DEFAULT now(),
+    decided_at    timestamptz
+);
+CREATE INDEX IF NOT EXISTS actions_pending ON actions(customer_id) WHERE status = 'préparée';
+-- Des numéros tirés par la base : uniques même si deux clients confirment au même instant.
+CREATE SEQUENCE IF NOT EXISTS return_number START 4901;   -- RET-4901, RET-4902…
+CREATE SEQUENCE IF NOT EXISTS order_number START 9001;    -- les commandes passées avec Nova
 

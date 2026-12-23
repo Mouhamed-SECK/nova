@@ -130,6 +130,64 @@ async function api(path, body, method) {
   return data;
 }
 
+// ---------- Étape 6 : ce que Nova a préparé attend la décision du client ----------
+const eur = (x) => Number(x).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+const ACTIONS = {
+  retour: { title: "Retour à confirmer", rows: (p) => [["Commande", p.order], ["Articles", (p.items || []).join(", ")], ["Remboursement", eur(p.amount)]] },
+  commande: { title: "Commande à confirmer", rows: (p) => [["Article", `${p.name} ${p.colorway}`], ["Taille", p.size], ["Quantité", p.quantity], ["Total", `${eur(p.total)} hors livraison`]] },
+};
+
+function addDecision(pending) {
+  document.querySelectorAll(".action.open").forEach((card) => card.remove());
+  if (!pending) return;
+  const kind = ACTIONS[pending.kind] || { title: "Action à confirmer", rows: () => [] };
+  const li = document.createElement("li");
+  li.className = "action open";
+  const h = document.createElement("h3");
+  h.textContent = kind.title;
+  const small = document.createElement("small");
+  small.textContent = "Rien n'est enregistré sans votre accord";
+  h.appendChild(small);
+  const dl = document.createElement("dl");
+  for (const [k, v] of kind.rows(pending.payload || {})) {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = k;
+    dd.textContent = v;
+    dl.append(dt, dd);
+  }
+  const buttons = document.createElement("div");
+  buttons.className = "buttons";
+  const no = document.createElement("button"), yes = document.createElement("button");
+  no.type = yes.type = "button";
+  no.textContent = "Annuler";
+  yes.className = "primary";
+  yes.textContent = "Confirmer";
+  buttons.append(no, yes);
+  li.append(h, dl, buttons);
+  const decide = async (confirm) => {
+    yes.disabled = no.disabled = true;
+    try {
+      const r = await api("/api/action", { action_id: pending.id, confirm });
+      const done = !r.reply.startsWith("Cette demande a déjà");
+      li.classList.remove("open");
+      li.classList.add(confirm && done ? "done-ok" : "done-no");
+      const result = document.createElement("div");
+      result.className = "result";
+      result.textContent = !done ? "Déjà traitée ou expirée" : confirm ? "Confirmé" : "Annulé";
+      buttons.replaceWith(result);
+      small.remove();
+      addMessage("client", confirm ? "Je confirme." : "J'annule.");
+      addMessage("nova", r.reply);
+    } catch (err) {
+      yes.disabled = no.disabled = false;
+      addSystem(err.message);
+    }
+  };
+  yes.onclick = () => decide(true);
+  no.onclick = () => decide(false);
+  thread.appendChild(li);
+  scrollDown(true);
+}
 
 // ---------- Envoyer ----------
 function updateComposer() {
@@ -227,6 +285,7 @@ async function send(text, retryOf = null) {
   $("suggestions").hidden = true;
   if (!todayShown && thread.querySelector(".msg")) { addDay("Aujourd'hui"); }
   todayShown = true;
+  document.querySelectorAll(".action.open").forEach((card) => card.remove());
   const li = retryOf || addMessage("client", text);
   li.classList.remove("failed");
   li.querySelector(".meta").textContent = "Envoi…";
@@ -240,6 +299,7 @@ async function send(text, retryOf = null) {
     stopTyping();
     addMessage("nova", r.reply, { sources: r.sources || [] });
     scrollDown(stick);
+    addDecision(r.pending);
   } catch (err) {
     stopTyping();
     if (err.status === 401) { showLogin("Votre session a expiré : reconnectez-vous."); return; }
@@ -301,6 +361,7 @@ async function openChat() {
       "Je peux suivre une commande, préparer un retour ou vous conseiller une taille. Que puis-je faire pour vous ?");
     $("suggestions").hidden = false;
   }
+  addDecision(data.pending);
   scrollDown(true);
   updateComposer();
   input.focus();

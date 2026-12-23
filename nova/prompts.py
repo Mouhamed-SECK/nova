@@ -91,6 +91,8 @@ MANIPULATION_REFUSAL = ("Je ne peux pas donner suite à cette demande. Je reste 
 # Elle ne promet rien que le code ne fasse : à l'étape 4, Nova ne sait pas encore transmettre (l'outil arrive à l'étape 6).
 ESCALATION_MESSAGE = ("Un remboursement de ce montant est décidé par un conseiller, pas par moi. Écrivez au service client depuis la "
                       "page Contact du centre d'aide : un conseiller vous répond sous 2 jours ouvrés (du lundi au vendredi, de 9 h à 18 h).")
+ESCALATED_MESSAGE = ("Un remboursement de ce montant est décidé par un conseiller, pas par moi : je lui ai transmis votre demande "
+                     "(ticket {ticket}). Il vous répond sous 2 jours ouvrés (du lundi au vendredi, de 9 h à 18 h).")
 
 
 # ---------- Étape 5 · Nova sait ----------
@@ -104,3 +106,5 @@ DOCS_PROMPT = (
 )
 
 
+# ---------- Étape 6 · Nova agit ----------
+AGENT_PROMPT = ""  # À vous (étape 6) : quand utiliser chaque outil, préparer puis faire confirmer, quand transmettre à un conseiller

@@ -12,7 +12,7 @@ from langchain_core.messages.utils import count_tokens_approximately
 
 from nova.config import MEMORY_BUDGET_TOKENS
 from nova.llm import create_llm
-from nova.prompts import PROMPT_VERSION, SYSTEM_PROMPT
+from nova.prompts import AGENT_PROMPT, PROMPT_VERSION, SYSTEM_PROMPT
 
 
 @wrap_model_call
@@ -26,10 +26,11 @@ def keep_recent(request, handler):
     return handler(request.override(messages=earlier + msgs[start:]))
 
 
-def build_nova(checkpointer, llm=None, middleware=()):
-    """Crée Nova : le modèle, ses consignes, sa mémoire (le checkpointer), et ses garde-fous quand on les donne."""
-    return create_agent(llm or create_llm("chat"), system_prompt=SYSTEM_PROMPT, checkpointer=checkpointer,
-                        middleware=[*middleware, keep_recent])
+def build_nova(checkpointer, llm=None, tools=(), middleware=(), context_schema=None):
+    """Crée Nova : le modèle, ses consignes, sa mémoire, et ses outils et ses garde-fous quand on les donne."""
+    prompt = SYSTEM_PROMPT + (AGENT_PROMPT if tools else "")
+    return create_agent(llm or create_llm("act" if tools else "chat"), tools=list(tools), system_prompt=prompt,
+                        checkpointer=checkpointer, context_schema=context_schema, middleware=[*middleware, keep_recent])
 
 
 @dataclass
@@ -58,6 +59,10 @@ def reply(nova, thread_id: str, message: str, context=None) -> Reply:
     return Reply(text, sum(u.get("input_tokens", 0) for u in used), sum(u.get("output_tokens", 0) for u in used), sources)
 
 
+def add_exchange(nova, thread_id: str, message: str, answer: str):
+    """Ajoute au fil un échange décidé par le code (un clic sur Confirmer ou Annuler) : la conversation reste complète."""
+    from langchain_core.messages import AIMessage, HumanMessage
+    nova.update_state({"configurable": {"thread_id": thread_id}}, {"messages": [HumanMessage(message), AIMessage(answer)]})
 
 
 def history(nova, thread_id: str) -> list[dict]:

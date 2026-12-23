@@ -102,6 +102,11 @@ def guard_input(state, runtime):
         return {"messages": [AIMessage(MANIPULATION_REFUSAL)], "jump_to": "end"}
     amount = requested_amount(text)
     if amount is not None and amount > ESCALATION_THRESHOLD and re.search(r"rembours|rendre|geste|indemn|d[ée]dommag", text, re.I):
+        if getattr(runtime, "context", None) is not None:      # étape 6 : le serveur donne le contexte, on transmet vraiment
+            from nova.prompts import ESCALATED_MESSAGE
+            from nova.tools import escalate
+            ticket = escalate(runtime.context, f"Demande de remboursement de {amount:.0f} € (au-delà du seuil de 300 €)")
+            return {"messages": [AIMessage(ESCALATED_MESSAGE.format(ticket=ticket))], "jump_to": "end"}
         return {"messages": [AIMessage(ESCALATION_MESSAGE)], "jump_to": "end"}
     return None
 

@@ -32,6 +32,11 @@ from nova import agent
 from nova import sizing
 from nova.guardrails import GUARDRAILS, mask
 from nova import rag
+from langchain.agents.middleware import ModelCallLimitMiddleware, ToolErrorMiddleware
+from langchain.agents.middleware.model_call_limit import ModelCallLimitExceededError
+
+from nova import actions
+from nova.tools import TOOLS, NovaContext
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")   # Cloud Run range ces lignes dans Cloud Logging
 logger = logging.getLogger("nova")
@@ -52,7 +57,11 @@ async def lifespan(app: FastAPI):
     check_codes()
     app.state.pool = db.open_pool()
     app.state.docs = rag.vector_store(rag.engine(db.database_url()))       # étape 5 : la documentation de Kixora
-    app.state.nova = agent.build_nova(db.checkpointer(app.state.pool), middleware=[*GUARDRAILS, rag.docs_middleware(app.state.docs)])
+    # étape 6 : la recherche dans la documentation devient un outil parmi d'autres (RAG agentique) ; 6 appels du modèle au plus par message
+    # un outil en panne (base, Jira) devient un message d'erreur pour le modèle, au lieu de casser le fil du client
+    tool_errors = ToolErrorMiddleware(lambda error, *_: f"Outil momentanément indisponible ({type(error).__name__}).")
+    middleware = [*GUARDRAILS, ModelCallLimitMiddleware(run_limit=6, exit_behavior="error"), tool_errors]
+    app.state.nova = agent.build_nova(db.checkpointer(app.state.pool), tools=TOOLS, context_schema=NovaContext, middleware=middleware)
     yield
     app.state.pool.close()
 
@@ -165,6 +174,7 @@ def login(body: Login, response: Response):
 def conversation(customer: str = Depends(current_customer)):
     return {"customer": customer, "name": db.customer_name(app.state.pool, customer),
             "messages": agent.history(app.state.nova, thread_of(customer)),
+            "pending": actions.pending(app.state.pool, customer),
             }
 
 
@@ -190,9 +200,12 @@ def forget(response: Response, customer: str = Depends(current_customer)):
 def chat(body: Message, customer: str = Depends(current_customer), _turn: None = Depends(one_turn)):
     thread_id = thread_of(customer)
     started = time.monotonic()
-    r = agent.reply(app.state.nova, thread_id, body.message)
+    try:
+        r = agent.reply(app.state.nova, thread_id, body.message, context=NovaContext(customer, app.state.pool, app.state.docs, thread_id))
+    except ModelCallLimitExceededError:                  # 6 appels du modèle sans réponse : on s'arrête, en français
+        r = agent.Reply("Je n'arrive pas à traiter cette demande. Reformulez-la en une phrase, ou demandez à parler à un conseiller.")
     logger.info("chat %s : %d tokens en entrée, %d en sortie, %.1f s", customer, r.input_tokens, r.output_tokens, time.monotonic() - started)
-    return {"reply": r.text, "sources": r.sources}
+    return {"reply": r.text, "sources": r.sources, "pending": actions.pending(app.state.pool, customer)}
 
 
 class SizeRequest(BaseModel):
@@ -207,3 +220,14 @@ def size(body: SizeRequest, customer: str = Depends(current_customer)):
     return sizing.size_advice(messages).__dict__
 
 
+class Decision(BaseModel):
+    action_id: uuid.UUID
+    confirm: bool
+
+
+@app.post("/api/action")
+def decide(body: Decision, customer: str = Depends(current_customer)):
+    """Les boutons Confirmer / Annuler : le client décide, le code enregistre (une seule fois, même après un double clic)."""
+    answer = actions.decide(app.state.pool, customer, str(body.action_id), body.confirm)
+    agent.add_exchange(app.state.nova, thread_of(customer), "Je confirme." if body.confirm else "J'annule.", answer)
+    return {"reply": answer}
