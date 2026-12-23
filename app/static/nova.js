@@ -134,6 +134,75 @@ function markFailed(li, text) {
   meta.appendChild(retry);
 }
 
+// ---------- Le conseiller de pointure (étape 3) : à côté du chat, un enchaînement fixé par le code (POST /api/pointure) ----------
+const SIZE_START = "Quelle pointure choisir ?";
+let sizing = null;   // les messages du client depuis « Quelle pointure choisir ? » ; null hors du conseil
+
+function startSizing() {
+  $("suggestions").hidden = true;
+  addMessage("client", SIZE_START);
+  addMessage("nova", "Volontiers. Quel modèle vous intéresse, et quelle pointure faites-vous d'habitude ?");
+  sizing = [];
+  input.focus();
+}
+
+function addChoices(choices) {
+  const li = document.createElement("li");
+  li.className = "choices suggestions";
+  for (const c of choices) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = c;
+    b.onclick = () => { if (!busy) { li.remove(); sendSize(c); } };
+    li.appendChild(b);
+  }
+  thread.appendChild(li);
+  scrollDown(true);
+}
+
+function addSizeCard(r) {
+  const li = document.createElement("li");
+  li.className = "action size-card";
+  const h = document.createElement("h3");
+  h.textContent = `Votre pointure en ${r.line}`;
+  const big = document.createElement("p");
+  big.className = "size";
+  big.textContent = r.size;
+  const why = document.createElement("p");
+  why.className = "why";
+  why.textContent = r.text;
+  const votes = document.createElement("p");
+  votes.className = "votes";
+  votes.textContent = `Le même conseil ${r.votes}`;
+  li.append(h, big, why, votes);
+  thread.appendChild(li);
+  scrollDown(true);
+}
+
+async function sendSize(text) {
+  document.querySelectorAll(".choices").forEach((c) => c.remove());
+  const li = addMessage("client", text);
+  sizing.push(text);
+  busy = true;
+  updateComposer();
+  const stopTyping = showTyping();
+  try {
+    const r = await api("/api/pointure", { messages: sizing });
+    li.querySelector(".meta").textContent = time();
+    stopTyping();
+    if (r.kind === "advice") { addSizeCard(r); sizing = null; }
+    else { addMessage("nova", r.text); if (r.choices.length) addChoices(r.choices); }
+  } catch (err) {
+    stopTyping();
+    sizing.pop();
+    if (err.status === 401) { showLogin("Votre session a expiré : reconnectez-vous."); return; }
+    addSystem(err.message);
+  } finally {
+    busy = false;
+    updateComposer();
+    input.focus();
+  }
+}
 
 async function send(text, retryOf = null) {
   $("suggestions").hidden = true;
@@ -170,6 +239,7 @@ $("compose").addEventListener("submit", (e) => {
   if (!text || busy) return;
   input.value = "";
   updateComposer();
+  if (sizing) { sendSize(text); return; }
   send(text);
 });
 
@@ -180,6 +250,7 @@ input.addEventListener("keydown", (e) => {
 
 $("suggestions").addEventListener("click", (e) => {
   if (e.target.tagName !== "BUTTON" || busy) return;
+  if (e.target.textContent === SIZE_START) { startSizing(); return; }
   send(e.target.textContent);
 });
 

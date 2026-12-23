@@ -44,7 +44,7 @@ def test_fournisseur_choisi_par_l_environnement(monkeypatch):
 
 def test_consignes():
     assert "vouvoyant" in SYSTEM_PROMPT and "emoji" in SYSTEM_PROMPT
-    assert len(SYSTEM_PROMPT) < 1500
+    assert len(SYSTEM_PROMPT) < 2500        # étape 3 : les exemples se paient à chaque message
 
 
 def test_memoire_retrouvee_dans_le_fil():

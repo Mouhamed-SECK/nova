@@ -29,6 +29,7 @@ from pydantic import BaseModel, Field
 
 from app import db
 from nova import agent
+from nova import sizing
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")   # Cloud Run range ces lignes dans Cloud Logging
 logger = logging.getLogger("nova")
@@ -188,5 +189,14 @@ def chat(body: Message, customer: str = Depends(current_customer), _turn: None =
     return {"reply": r.text, "sources": r.sources}
 
 
+class SizeRequest(BaseModel):
+    messages: list[str] = Field(min_length=1, max_length=8)   # les messages du client depuis « Quelle pointure choisir ? »
+
+
+@app.post("/api/pointure")
+def size(body: SizeRequest, customer: str = Depends(current_customer)):
+    """Le conseiller de pointure : un enchaînement de prompts fixé par le code (nova/sizing.py), à côté du chat."""
+    messages = [m[:2000] for m in body.messages]   # la même limite qu'un message du chat
+    return sizing.size_advice(messages).__dict__
 
 

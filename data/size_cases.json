@@ -1,0 +1,239 @@
+{
+ "about": "Étape 3 · des demandes de pointure, avec la réponse attendue d'après le guide des tailles de Kixora (docs-kixora/docs/produits/guide-tailles-sneakers.md) : une pointure, ou « question » quand il manque une information. Écrites à la main pour le projet ; jamais à reprendre comme exemples.",
+ "cases": [
+  {
+   "id": "P01",
+   "messages": [
+    "Je fais du 42, je voudrais la Kix Runner 01."
+   ],
+   "expected": "42"
+  },
+  {
+   "id": "P02",
+   "messages": [
+    "Volt Low, je chausse du 42."
+   ],
+   "expected": "42,5"
+  },
+  {
+   "id": "P03",
+   "messages": [
+    "Pour la Volt Low, j'hésite entre le 42 et le 43."
+   ],
+   "expected": "43"
+  },
+  {
+   "id": "P04",
+   "messages": [
+    "Quelle pointure pour la Terra Trail ? Je fais du 42."
+   ],
+   "expected": "41,5"
+  },
+  {
+   "id": "P05",
+   "messages": [
+    "Terra Trail, je fais du 42, et je la porterai avec des chaussettes de randonnée épaisses."
+   ],
+   "expected": "42"
+  },
+  {
+   "id": "P06",
+   "messages": [
+    "L'Aero Mid me plaît. Je fais du 41 et j'ai le pied large."
+   ],
+   "expected": "42"
+  },
+  {
+   "id": "P07",
+   "messages": [
+    "Aero Mid, du 41, j'ai le pied plutôt fin."
+   ],
+   "expected": "41"
+  },
+  {
+   "id": "P08",
+   "messages": [
+    "Je voudrais l'Aero Mid en 41, c'est la bonne taille ?"
+   ],
+   "expected": "question"
+  },
+  {
+   "id": "P09",
+   "messages": [
+    "Court 76, je fais du 44, pied large."
+   ],
+   "expected": "44"
+  },
+  {
+   "id": "P10",
+   "messages": [
+    "Drift Knit : je suis entre le 40 et le 41."
+   ],
+   "expected": "40"
+  },
+  {
+   "id": "P11",
+   "messages": [
+    "Kix Runner 01, mon pied mesure 26,3 cm."
+   ],
+   "expected": "42"
+  },
+  {
+   "id": "P12",
+   "messages": [
+    "J'ai mesuré mon pied : 26,3 cm. C'est pour la Volt Low."
+   ],
+   "expected": "42,5"
+  },
+  {
+   "id": "P13",
+   "messages": [
+    "Terra Trail, mon pied fait 25 cm."
+   ],
+   "expected": "39,5"
+  },
+  {
+   "id": "P14",
+   "messages": [
+    "Je fais du UK 8, quelle pointure en Kix Runner 01 ?"
+   ],
+   "expected": "42"
+  },
+  {
+   "id": "P15",
+   "messages": [
+    "UK 8 pour la Volt Low, je prends quoi ?"
+   ],
+   "expected": "42,5"
+  },
+  {
+   "id": "P16",
+   "messages": [
+    "Je fais du US 8,5 homme. Terra Trail ?"
+   ],
+   "expected": "41,5"
+  },
+  {
+   "id": "P17",
+   "messages": [
+    "Je fais du 45, je veux la Volt Low."
+   ],
+   "expected": "46"
+  },
+  {
+   "id": "P18",
+   "messages": [
+    "Terra Trail en 46, ça taille comment ?"
+   ],
+   "expected": "45"
+  },
+  {
+   "id": "P19",
+   "messages": [
+    "Kix Runner 01, je fais du 42 mais je porte des semelles orthopédiques épaisses."
+   ],
+   "expected": "43"
+  },
+  {
+   "id": "P20",
+   "messages": [
+    "Je fais du 42, vous me conseillez quelle pointure ?"
+   ],
+   "expected": "question"
+  },
+  {
+   "id": "P21",
+   "messages": [
+    "Je voudrais la Volt Low."
+   ],
+   "expected": "question"
+  },
+  {
+   "id": "P22",
+   "messages": [
+    "Bonjour, quelle pointure pour les Court 76 ? Je chausse du 39."
+   ],
+   "expected": "39"
+  },
+  {
+   "id": "P23",
+   "messages": [
+    "Drift Knit, je fais du 43."
+   ],
+   "expected": "43"
+  },
+  {
+   "id": "P24",
+   "messages": [
+    "Quelle taille pour l'Aero Mid ?",
+    "Je fais du 43",
+    "Oui, plutôt large"
+   ],
+   "expected": "44"
+  },
+  {
+   "id": "P25",
+   "messages": [
+    "Je fais du 40",
+    "La Terra Trail"
+   ],
+   "expected": "39,5"
+  },
+  {
+   "id": "P26",
+   "messages": [
+    "Volt Low, je fais du 38."
+   ],
+   "expected": "38,5"
+  },
+  {
+   "id": "P27",
+   "messages": [
+    "Volt Low en 37, je prends quoi ?"
+   ],
+   "expected": "38"
+  },
+  {
+   "id": "P28",
+   "messages": [
+    "Terra Trail, je fais du 38."
+   ],
+   "expected": "37"
+  },
+  {
+   "id": "P29",
+   "messages": [
+    "Court 76, mon pied mesure 27 cm."
+   ],
+   "expected": "43"
+  },
+  {
+   "id": "P30",
+   "messages": [
+    "Aero Mid, je fais du 42, et je porte des chaussettes épaisses l'hiver."
+   ],
+   "expected": "question"
+  },
+  {
+   "id": "P31",
+   "messages": [
+    "Je chausse du 42 en Nike. Kix Runner 01 ?"
+   ],
+   "expected": "42"
+  },
+  {
+   "id": "P32",
+   "messages": [
+    "Pour la Drift Knit, je fais du US 9,5 femme."
+   ],
+   "expected": "42"
+  },
+  {
+   "id": "P33",
+   "messages": [
+    "Aero Mid, mon pied mesure 24,5 cm, pied normal."
+   ],
+   "expected": "39"
+  }
+ ]
+}
