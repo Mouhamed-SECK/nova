@@ -202,7 +202,11 @@ def forget(response: Response, customer: str = Depends(current_customer)):
 
 def count_message(customer: str):
     """Étape 7 : un plafond par client et par jour. Un script qui boucle sur le chat coûterait cher : au-delà, on refuse (429)."""
-    raise NotImplementedError('Étape 7 · à vous : incrémenter le compteur du jour du client (INSERT … ON CONFLICT … DO UPDATE … RETURNING), et lever une HTTPException 429 au-delà de DAILY_LIMIT')
+    with app.state.pool.connection() as conn:
+        n = conn.execute("INSERT INTO usage (customer_id, messages) VALUES (%s, 1) ON CONFLICT (customer_id, day) "
+                         "DO UPDATE SET messages = usage.messages + 1 RETURNING messages", (customer,)).fetchone()["messages"]
+    if n > DAILY_LIMIT:
+        raise HTTPException(429, "Vous avez atteint le nombre de messages du jour. Un conseiller reste joignable par e-mail.")
 
 
 @app.post("/api/chat")
