@@ -51,7 +51,22 @@ def create_embeddings():
 def split_sections(text: str, page: str) -> list[Document]:
     """Un passage par section (titre de niveau 2, ou 3 quand il y en a) : la réponse à une question tient dans une section,
     et la source citée reste précise. Chaque passage garde le titre de sa page, pour le sens."""
-    raise NotImplementedError('Étape 5 · à vous : un Document par section (## ou ###), avec page, title et heading dans metadata ; le titre de la page en tête du passage')
+    title = re.search(r"^#\s+(.+)$", text, re.M)
+    title = title.group(1).strip() if title else page
+    text = re.sub(r"^\*Mis à jour le[^\n]*\n", "", text, flags=re.M)
+    parts, heading, buf = [], title, []
+    for line in text.splitlines():
+        m = re.match(r"^(#{2,3})\s+(.+)$", line)
+        if m:
+            if "".join(buf).strip():
+                parts.append((heading, "\n".join(buf).strip()))
+            heading, buf = m.group(2).strip(), []
+        elif not line.startswith("# "):
+            buf.append(line)
+    if "".join(buf).strip():
+        parts.append((heading, "\n".join(buf).strip()))
+    return [Document(page_content=f"{title} · {h}\n\n{body}", metadata={"page": page, "title": title, "heading": h})
+            for h, body in parts]
 
 
 def load_passages(folder: Path = DOCS_DIR) -> list[Document]:
@@ -69,7 +84,14 @@ def passage_id(doc: Document) -> str:
 def index_passages(store, passages: list[Document], known: set[str]) -> tuple[int, int]:
     """Ranger la documentation dans la table : n'ajouter que les passages nouveaux (leur vecteur est calculé à ce moment-là), retirer
     ceux qui ont disparu. known : les identifiants déjà dans la table. Renvoie (ajoutés, retirés)."""
-    raise NotImplementedError('Étape 5 · à vous : un identifiant par passage (passage_id) ; add_documents pour ceux qui ne sont pas dans known, avec leurs ids ; delete pour les identifiants de known qui ne correspondent plus à aucun passage')
+    ids = [passage_id(d) for d in passages]
+    new = [(i, d) for i, d in zip(ids, passages) if i not in known]
+    if new:
+        store.add_documents([d for _, d in new], ids=[i for i, _ in new])
+    gone = known - set(ids)
+    if gone:
+        store.delete(ids=list(gone))
+    return len(new), len(gone)
 
 
 def known_ids(eng: PGEngine) -> set[str]:
@@ -92,7 +114,8 @@ def vector_store(eng: PGEngine | None = None, embeddings=None) -> PGVectorStore:
 
 def search(store: PGVectorStore, question: str, k: int = N_PASSAGES, threshold: float = THRESHOLD) -> list[tuple[Document, float]]:
     """Les passages les plus proches de la question, avec leur similarité (1 = identique) ; ceux sous le seuil sont écartés."""
-    raise NotImplementedError('Étape 5 · à vous : similarity_search_with_score, puis garder les passages dont la similarité (1 - distance) atteint le seuil')
+    found = store.similarity_search_with_score(question, k=k)
+    return [(d, 1 - dist) for d, dist in found if 1 - dist >= threshold]
 
 
 def citation(doc: Document) -> dict:
@@ -102,4 +125,15 @@ def citation(doc: Document) -> dict:
 def docs_middleware(store: PGVectorStore):
     """Avant chaque appel au modèle : chercher dans la documentation la dernière question du client, et ajouter les
     passages trouvés aux consignes. Les sources sont rangées avec la réponse (affichées sous le message)."""
-    raise NotImplementedError('Étape 5 · à vous : un wrap_model_call qui cherche la dernière question du client, ajoute DOCS_PROMPT et les passages au message système, et range les sources dans la réponse')
+    @wrap_model_call
+    def retrieve_docs(request, handler):
+        question = next((m.content for m in reversed(request.messages) if m.type == "human" and isinstance(m.content, str)), "")
+        hits = search(store, question) if question else []
+        context = "\n\n---\n\n".join(d.page_content for d, _ in hits) or "(aucun passage de la documentation ne correspond à cette question)"
+        system = f"{request.system_prompt}\n\n{DOCS_PROMPT}\n\nPassages de la documentation de Kixora :\n\n{context}"
+        response = handler(request.override(system_message=SystemMessage(system)))
+        for m in response.result:
+            if m.type == "ai":
+                m.additional_kwargs["sources"] = [citation(d) for d, _ in hits]
+        return response
+    return retrieve_docs
