@@ -11,4 +11,8 @@ BASE_URLS = {"groq": "https://api.groq.com/openai/v1", "anthropic": "https://api
 
 def create_llm(task: str = "chat"):
     """Le modèle de Nova pour une tâche (« chat », « classify », « act »), avec délai maximal, nouveaux essais et plafond de tokens."""
-    raise NotImplementedError("Étape 2 · à vous : load_settings(), puis ChatOpenAI avec le modèle, la clé, l'adresse du fournisseur, la température de la tâche, le délai, les nouveaux essais et le plafond de tokens")
+    s = load_settings()
+    base_url = s.base_url or BASE_URLS.get(s.provider)
+    extra = {"reasoning": {"effort": "low"}} if s.provider == "openrouter" else None   # réflexion courte : moins de tokens, moins d'attente
+    return ChatOpenAI(model=s.model, api_key=s.api_key, base_url=base_url, temperature=TEMPERATURES[task],
+                      timeout=s.timeout, max_retries=s.max_retries, max_tokens=s.max_tokens, extra_body=extra)

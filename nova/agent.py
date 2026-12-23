@@ -19,12 +19,17 @@ from nova.prompts import PROMPT_VERSION, SYSTEM_PROMPT
 def keep_recent(request, handler):
     """Envoie au modèle le tour en cours en entier, précédé des derniers échanges qui tiennent dans le budget.
     Le tour en cours (le message du client et, à l'étape 6, les résultats d'outils) n'est jamais coupé : sinon le modèle perdrait la question."""
-    raise NotImplementedError('Étape 2 · à vous : séparer le tour en cours (depuis le dernier message du client) ; trim_messages sur ce qui précède (budget MEMORY_BUDGET_TOKENS, les derniers, en commençant par un message du client) ; puis handler(request.override(messages=…))')
+    msgs = request.messages
+    start = max((i for i, m in enumerate(msgs) if m.type == "human"), default=0)
+    earlier = trim_messages(msgs[:start], max_tokens=MEMORY_BUDGET_TOKENS, strategy="last",
+                            token_counter=count_tokens_approximately, start_on="human")
+    return handler(request.override(messages=earlier + msgs[start:]))
 
 
 def build_nova(checkpointer, llm=None, middleware=()):
     """Crée Nova : le modèle, ses consignes, sa mémoire (le checkpointer), et ses garde-fous quand on les donne."""
-    raise NotImplementedError('Étape 2 · à vous : create_agent avec le modèle de create_llm("chat") (ou llm s\'il est donné), SYSTEM_PROMPT, le checkpointer, et les middlewares suivis de keep_recent')
+    return create_agent(llm or create_llm("chat"), system_prompt=SYSTEM_PROMPT, checkpointer=checkpointer,
+                        middleware=[*middleware, keep_recent])
 
 
 @dataclass
