@@ -1,0 +1,251 @@
+// La page de chat de Nova (fournie). Le texte des messages est toujours inséré comme TEXTE (textContent), jamais comme HTML :
+// une réponse du modèle ne peut pas injecter de code dans la page (OWASP, gestion des sorties).
+const $ = (id) => document.getElementById(id);
+const thread = $("thread"), scroller = $("scroller"), input = $("input");
+const MAX = 2000;
+const time = () => new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+let busy = false, todayShown = false;
+
+// ---------- Le fil ----------
+function nearBottom() {
+  return scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 120;
+}
+
+function scrollDown(force = false) {
+  if (force || nearBottom()) requestAnimationFrame(() => { scroller.scrollTop = scroller.scrollHeight; });
+}
+
+function addDay(label) {
+  const li = document.createElement("li");
+  li.className = "day";
+  li.textContent = label;
+  thread.appendChild(li);
+}
+
+function fillText(el, text) {
+  // Les numéros (commande, retour, client) en chasse fixe, pour les relire d'un coup d'œil ; toujours du texte, jamais du HTML.
+  for (const part of text.split(/(\bRET-\d+\b|\bCL-\d{4}\b|\b\d{4}\b(?![,.]\d))/)) {
+    if (!part) continue;
+    if (/^(RET-\d+|CL-\d{4}|\d{4})$/.test(part)) {
+      const span = document.createElement("span");
+      span.className = "num";
+      span.textContent = part;
+      el.appendChild(span);
+    } else el.appendChild(document.createTextNode(part));
+  }
+}
+
+function addMessage(role, text, { sources = [], stamp = true } = {}) {
+  const prev = thread.lastElementChild;
+  const li = document.createElement("li");
+  li.className = `msg ${role} last`;
+  if (prev && prev.classList.contains("msg") && prev.classList.contains(role)) {
+    li.classList.add("cont");
+    prev.classList.remove("last");
+  }
+  const avatar = document.createElement("span");
+  avatar.className = "avatar";
+  avatar.setAttribute("aria-hidden", "true");
+  avatar.textContent = "N";
+  const stack = document.createElement("div");
+  stack.className = "stack";
+  const who = document.createElement("span");
+  who.className = "visually-hidden";
+  who.textContent = role === "nova" ? "Nova : " : "Vous : ";
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.appendChild(who);
+  fillText(bubble, text);
+  stack.appendChild(bubble);
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  if (stamp) meta.textContent = time();
+  stack.appendChild(meta);
+  li.append(avatar, stack);
+  thread.appendChild(li);
+  scrollDown(role === "client");
+  return li;
+}
+
+
+function addSystem(text) {
+  const li = document.createElement("li");
+  li.className = "sys";
+  li.setAttribute("role", "status");
+  li.textContent = text;
+  thread.appendChild(li);
+  scrollDown(true);
+}
+
+function showTyping() {
+  const li = addMessage("nova", "", { stamp: false });
+  li.classList.add("typing");
+  const bubble = li.querySelector(".bubble");
+  bubble.textContent = "";
+  bubble.append(document.createElement("i"), document.createElement("i"), document.createElement("i"));
+  const label = document.createElement("em");
+  label.className = "visually-hidden";
+  label.textContent = "Nova rédige";
+  bubble.appendChild(label);
+  // Une réponse qui consulte une commande ou la documentation prend quelques secondes : on dit ce qui se passe.
+  const slow = setTimeout(() => { label.className = ""; label.textContent = "Nova consulte vos informations"; scrollDown(); }, 4000);
+  scrollDown(true);
+  return () => {
+    clearTimeout(slow);
+    const prev = li.previousElementSibling;
+    li.remove();
+    if (prev && prev.classList.contains("msg") && prev.classList.contains("nova")) prev.classList.add("last");
+  };
+}
+
+// ---------- L'API ----------
+async function api(path, body, method) {
+  const res = await fetch(path, { method: method || (body ? "POST" : "GET"), headers: { "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined, credentials: "same-origin" });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const detail = typeof data.detail === "string" ? data.detail
+      : res.status === 422 ? `Votre message est trop long : ${MAX} caractères au plus.` : "Le service est momentanément indisponible. Réessayez dans un instant.";
+    throw Object.assign(new Error(detail), { status: res.status });
+  }
+  return data;
+}
+
+
+// ---------- Envoyer ----------
+function updateComposer() {
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 180) + "px";
+  const n = input.value.length;
+  $("count").textContent = n > MAX * 0.8 ? `${n.toLocaleString("fr-FR")} / ${MAX.toLocaleString("fr-FR")}` : "";
+  $("count").classList.toggle("near", n > MAX * 0.95);
+  $("send").disabled = busy || !input.value.trim();
+}
+
+function markFailed(li, text) {
+  li.classList.add("failed");
+  const meta = li.querySelector(".meta");
+  meta.textContent = "Non envoyé · ";
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "retry";
+  retry.textContent = "Réessayer";
+  retry.onclick = () => { if (!busy) send(text, li); };
+  meta.appendChild(retry);
+}
+
+
+async function send(text, retryOf = null) {
+  $("suggestions").hidden = true;
+  if (!todayShown && thread.querySelector(".msg")) { addDay("Aujourd'hui"); }
+  todayShown = true;
+  const li = retryOf || addMessage("client", text);
+  li.classList.remove("failed");
+  li.querySelector(".meta").textContent = "Envoi…";
+  busy = true;
+  updateComposer();
+  const stopTyping = showTyping();
+  try {
+    const r = await api("/api/chat", { message: text });
+    li.querySelector(".meta").textContent = time();
+    const stick = nearBottom();
+    stopTyping();
+    addMessage("nova", r.reply, { sources: r.sources || [] });
+    scrollDown(stick);
+  } catch (err) {
+    stopTyping();
+    if (err.status === 401) { showLogin("Votre session a expiré : reconnectez-vous."); return; }
+    markFailed(li, text);
+    addSystem(err.message);
+  } finally {
+    busy = false;
+    updateComposer();
+    input.focus();
+  }
+}
+
+$("compose").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!text || busy) return;
+  input.value = "";
+  updateComposer();
+  send(text);
+});
+
+input.addEventListener("input", updateComposer);
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("compose").requestSubmit(); }
+});
+
+$("suggestions").addEventListener("click", (e) => {
+  if (e.target.tagName !== "BUTTON" || busy) return;
+  send(e.target.textContent);
+});
+
+scroller.addEventListener("scroll", () => { $("toBottom").hidden = nearBottom(); });
+$("toBottom").addEventListener("click", () => scrollDown(true));
+
+// ---------- Ouvrir la conversation ----------
+function showLogin(message = "") {
+  $("chat").hidden = true;
+  $("who").hidden = true;
+  $("login").hidden = false;
+  $("loginError").textContent = message;
+  $("code").focus();
+}
+
+async function openChat() {
+  const data = await api("/api/conversation");
+  $("login").hidden = true;
+  $("chat").hidden = false;
+  $("who").hidden = false;
+  $("whoName").textContent = data.name || data.customer;
+  $("whoName").title = data.customer;
+  thread.textContent = "";
+  todayShown = !data.messages.length;
+  if (data.messages.length) addDay("Conversation précédente");
+  for (const m of data.messages) addMessage(m.role, m.text, { sources: m.sources || [], stamp: false });
+  if (!data.messages.length) {
+    addMessage("nova", `Bonjour${data.name ? " " + data.name : ""}, je suis Nova, l'assistant du service client de Kixora. ` +
+      "Je peux suivre une commande, préparer un retour ou vous conseiller une taille. Que puis-je faire pour vous ?");
+    $("suggestions").hidden = false;
+  }
+  scrollDown(true);
+  updateComposer();
+  input.focus();
+}
+
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const button = $("loginBtn");
+  $("loginError").textContent = "";
+  button.disabled = true;
+  button.textContent = "Connexion…";
+  try {
+    await api("/api/login", { access_code: $("code").value, customer_id: $("customer").value.trim().toUpperCase() });
+    $("code").value = "";
+    await openChat();
+  } catch (err) { $("loginError").textContent = err.message; }
+  finally { button.disabled = false; button.textContent = "Ouvrir la conversation"; }
+});
+
+// ---------- Le menu : effacer, se déconnecter ----------
+function toggleMenu(open) {
+  $("menu").hidden = !open;
+  $("menuBtn").setAttribute("aria-expanded", String(open));
+}
+$("menuBtn").addEventListener("click", (e) => { e.stopPropagation(); toggleMenu($("menu").hidden); });
+document.addEventListener("click", () => toggleMenu(false));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleMenu(false); });
+
+$("logout").addEventListener("click", async () => { await api("/api/logout", {}).catch(() => {}); location.reload(); });
+$("forget").addEventListener("click", () => $("forgetDialog").showModal());
+$("forgetDialog").addEventListener("close", async () => {
+  // Le droit à l'effacement : la conversation enregistrée est supprimée, puis le client est déconnecté.
+  if ($("forgetDialog").returnValue !== "confirm") return;
+  await api("/api/conversation", null, "DELETE").catch(() => {});
+  location.reload();
+});
+
+openChat().catch(() => showLogin());   // déjà connecté : la conversation s'ouvre directement

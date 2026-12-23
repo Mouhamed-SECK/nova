@@ -1,0 +1,1017 @@
+[
+ {
+  "reference": "KX-RUN01",
+  "name": "Kix Runner 01",
+  "category": "sneakers",
+  "price": 119.0,
+  "colorways": [
+   "Blanc / gris perle",
+   "Noir intégral",
+   "Bleu nuit / blanc"
+  ],
+  "stock_by_colorway": {
+   "Blanc / gris perle": {
+    "36": 0,
+    "37": 3,
+    "38": 6,
+    "39": 7,
+    "40": 10,
+    "41": 6,
+    "42": 2,
+    "43": 9,
+    "44": 0,
+    "45": 6,
+    "46": 4,
+    "47": 3
+   },
+   "Noir intégral": {
+    "36": 3,
+    "37": 6,
+    "38": 5,
+    "39": 7,
+    "40": 8,
+    "41": 7,
+    "42": 6,
+    "43": 9,
+    "44": 3,
+    "45": 2,
+    "46": 3,
+    "47": 0
+   },
+   "Bleu nuit / blanc": {
+    "36": 2,
+    "37": 1,
+    "38": 7,
+    "39": 6,
+    "40": 10,
+    "41": 8,
+    "42": 7,
+    "43": 8,
+    "44": 5,
+    "45": 4,
+    "46": 3,
+    "47": 2
+   }
+  },
+  "restock_by_colorway": {
+   "Blanc / gris perle": {
+    "44": "2026-03-18"
+   }
+  },
+  "line": "Kix Runner 01",
+  "style": "Running lifestyle",
+  "fit": "Normal : prenez votre pointure habituelle.",
+  "materials": "Mesh respirant, renforts en suédine synthétique ; semelle intermédiaire EVA, semelle extérieure caoutchouc. Environ 290 g en 42. Lacets 120 cm.",
+  "description": "Sneaker running lifestyle pour la ville et la marche. Pas conçue pour la compétition ni les sentiers. Fabriquée au Vietnam.",
+  "sizes": {
+   "36": 5,
+   "37": 10,
+   "38": 18,
+   "39": 20,
+   "40": 28,
+   "41": 21,
+   "42": 15,
+   "43": 26,
+   "44": 8,
+   "45": 12,
+   "46": 10,
+   "47": 5
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-VOLTLOW",
+  "name": "Volt Low",
+  "category": "sneakers",
+  "price": 149.9,
+  "colorways": [
+   "Blanc cassé",
+   "Noir",
+   "Bordeaux"
+  ],
+  "stock_by_colorway": {
+   "Blanc cassé": {
+    "36": 4,
+    "37": 4,
+    "38": 6,
+    "38,5": 1,
+    "39": 7,
+    "39,5": 5,
+    "40": 4,
+    "40,5": 9,
+    "41": 10,
+    "41,5": 9,
+    "42": 8,
+    "42,5": 1,
+    "43": 0,
+    "43,5": 0,
+    "44": 7,
+    "44,5": 6,
+    "45": 5,
+    "46": 2,
+    "47": 0
+   },
+   "Noir": {
+    "36": 4,
+    "37": 2,
+    "38": 3,
+    "38,5": 4,
+    "39": 5,
+    "39,5": 3,
+    "40": 0,
+    "40,5": 9,
+    "41": 10,
+    "41,5": 10,
+    "42": 6,
+    "42,5": 8,
+    "43": 0,
+    "43,5": 0,
+    "44": 5,
+    "44,5": 4,
+    "45": 5,
+    "46": 2,
+    "47": 2
+   },
+   "Bordeaux": {
+    "36": 3,
+    "37": 3,
+    "38": 5,
+    "38,5": 5,
+    "39": 2,
+    "39,5": 7,
+    "40": 5,
+    "40,5": 6,
+    "41": 6,
+    "41,5": 12,
+    "42": 10,
+    "42,5": 10,
+    "43": 0,
+    "43,5": 0,
+    "44": 6,
+    "44,5": 4,
+    "45": 4,
+    "46": 1,
+    "47": 2
+   }
+  },
+  "restock_by_colorway": {
+   "Blanc cassé": {
+    "43": "2026-03-20",
+    "43,5": "2026-03-20"
+   },
+   "Noir": {
+    "43": "2026-03-20",
+    "43,5": "2026-03-20",
+    "40": "2026-03-27"
+   },
+   "Bordeaux": {
+    "43": "2026-03-20",
+    "43,5": "2026-03-20"
+   }
+  },
+  "line": "Volt Low",
+  "style": "Basse urbaine",
+  "fit": "Taille petit, coupe étroite : prenez une demi-pointure au-dessus.",
+  "materials": "Cuir de vachette lisse, doublure textile, semelle de propreté amovible ; cupsole caoutchouc cousue. Environ 410 g en 42. Lacets 120 cm.",
+  "description": "Basse en cuir lisse au style épuré. Demi-pointures de 38,5 à 44,5. Fabriquée au Portugal.",
+  "sizes": {
+   "36": 11,
+   "37": 9,
+   "38": 14,
+   "38,5": 10,
+   "39": 14,
+   "39,5": 15,
+   "40": 9,
+   "40,5": 24,
+   "41": 26,
+   "41,5": 31,
+   "42": 24,
+   "42,5": 19,
+   "43": 0,
+   "43,5": 0,
+   "44": 18,
+   "44,5": 14,
+   "45": 14,
+   "46": 5,
+   "47": 4
+  },
+  "restock": {
+   "43": "2026-03-20",
+   "43,5": "2026-03-20"
+  },
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-AEROMID",
+  "name": "Aero Mid",
+  "category": "sneakers",
+  "price": 169.0,
+  "colorways": [
+   "Gris ciment",
+   "Sable"
+  ],
+  "stock_by_colorway": {
+   "Gris ciment": {
+    "36": 0,
+    "37": 1,
+    "38": 7,
+    "39": 8,
+    "40": 8,
+    "41": 11,
+    "42": 9,
+    "43": 10,
+    "44": 0,
+    "45": 4,
+    "46": 5,
+    "47": 0
+   },
+   "Sable": {
+    "36": 0,
+    "37": 3,
+    "38": 6,
+    "39": 8,
+    "40": 9,
+    "41": 11,
+    "42": 9,
+    "43": 8,
+    "44": 6,
+    "45": 3,
+    "46": 3,
+    "47": 0
+   }
+  },
+  "restock_by_colorway": {
+   "Gris ciment": {
+    "36": "2026-04-02",
+    "47": "2026-04-02"
+   },
+   "Sable": {
+    "36": "2026-04-02",
+    "47": "2026-04-02"
+   }
+  },
+  "line": "Aero Mid",
+  "style": "Montante",
+  "fit": "Normal en longueur mais étroit : pour un pied large, prenez la pointure au-dessus.",
+  "materials": "Cuir lisse et daim, col rembourré ; semelle caoutchouc avec léger amorti au talon. Environ 480 g en 42. Lacets 140 cm.",
+  "description": "Silhouette montante inspirée du basket des années 1990. Le daim ne supporte pas l'eau. Fabriquée au Portugal.",
+  "sizes": {
+   "36": 0,
+   "37": 4,
+   "38": 13,
+   "39": 16,
+   "40": 17,
+   "41": 22,
+   "42": 18,
+   "43": 18,
+   "44": 6,
+   "45": 7,
+   "46": 8,
+   "47": 0
+  },
+  "restock": {
+   "36": "2026-04-02",
+   "47": "2026-04-02"
+  },
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-TERRA",
+  "name": "Terra Trail",
+  "category": "sneakers",
+  "price": 159.0,
+  "colorways": [
+   "Kaki / ocre",
+   "Noir / orange"
+  ],
+  "stock_by_colorway": {
+   "Kaki / ocre": {
+    "36": 0,
+    "37": 0,
+    "38": 2,
+    "38,5": 6,
+    "39": 6,
+    "39,5": 6,
+    "40": 8,
+    "40,5": 8,
+    "41": 0,
+    "41,5": 0,
+    "42": 0,
+    "42,5": 10,
+    "43": 7,
+    "43,5": 6,
+    "44": 6,
+    "44,5": 4,
+    "45": 4,
+    "46": 4,
+    "47": 4
+   },
+   "Noir / orange": {
+    "36": 0,
+    "37": 2,
+    "38": 3,
+    "38,5": 4,
+    "39": 2,
+    "39,5": 6,
+    "40": 9,
+    "40,5": 10,
+    "41": 10,
+    "41,5": 9,
+    "42": 9,
+    "42,5": 6,
+    "43": 7,
+    "43,5": 8,
+    "44": 5,
+    "44,5": 1,
+    "45": 6,
+    "46": 2,
+    "47": 2
+   }
+  },
+  "restock_by_colorway": {
+   "Kaki / ocre": {
+    "41": "2026-04-10",
+    "41,5": "2026-04-10",
+    "42": "2026-04-10"
+   }
+  },
+  "line": "Terra Trail",
+  "style": "Outdoor",
+  "fit": "Taille grand : prenez une demi-pointure en dessous.",
+  "materials": "Ripstop traité déperlant, renforts TPU, pare-pierre caoutchouc ; semelle crantée 4 mm. Environ 380 g en 42. Lacets 140 cm.",
+  "description": "Pour les chemins et la ville par mauvais temps. Déperlante mais pas imperméable ; marque les sols en salle. Demi-pointures de 38,5 à 44,5. Fabriquée au Vietnam.",
+  "sizes": {
+   "36": 0,
+   "37": 2,
+   "38": 5,
+   "38,5": 10,
+   "39": 8,
+   "39,5": 12,
+   "40": 17,
+   "40,5": 18,
+   "41": 10,
+   "41,5": 9,
+   "42": 9,
+   "42,5": 16,
+   "43": 14,
+   "43,5": 14,
+   "44": 11,
+   "44,5": 5,
+   "45": 10,
+   "46": 6,
+   "47": 6
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-COURT76",
+  "name": "Court 76",
+  "category": "sneakers",
+  "price": 109.0,
+  "colorways": [
+   "Blanc / vert",
+   "Blanc / bleu roi"
+  ],
+  "stock_by_colorway": {
+   "Blanc / vert": {
+    "36": 1,
+    "37": 1,
+    "38": 0,
+    "39": 0,
+    "40": 8,
+    "41": 7,
+    "42": 9,
+    "43": 5,
+    "44": 3,
+    "45": 2,
+    "46": 4,
+    "47": 3
+   },
+   "Blanc / bleu roi": {
+    "36": 3,
+    "37": 1,
+    "38": 6,
+    "39": 4,
+    "40": 6,
+    "41": 6,
+    "42": 10,
+    "43": 5,
+    "44": 7,
+    "45": 4,
+    "46": 6,
+    "47": 4
+   }
+  },
+  "line": "Court 76",
+  "style": "Tennis rétro",
+  "fit": "Normal, avant-pied généreux : le modèle le plus adapté aux pieds larges.",
+  "materials": "Cuir pleine fleur, empiècement daim à l'avant-pied, perforations ; cupsole en gomme. Environ 420 g en 42. Lacets 120 cm.",
+  "description": "Inspirée des chaussures de tennis de la fin des années 1970, pas conçue pour la pratique du tennis. Fabriquée au Portugal.",
+  "end_of_line": [
+   "Blanc / vert"
+  ],
+  "sizes": {
+   "36": 4,
+   "37": 2,
+   "38": 6,
+   "39": 4,
+   "40": 14,
+   "41": 13,
+   "42": 19,
+   "43": 10,
+   "44": 10,
+   "45": 6,
+   "46": 10,
+   "47": 7
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-DRIFTKNIT",
+  "name": "Drift Knit",
+  "category": "sneakers",
+  "price": 129.0,
+  "colorways": [
+   "Gris chiné",
+   "Noir"
+  ],
+  "stock_by_colorway": {
+   "Gris chiné": {
+    "36": 0,
+    "37": 0,
+    "38": 2,
+    "39": 2,
+    "40": 2,
+    "41": 2,
+    "42": 2,
+    "43": 2,
+    "44": 2,
+    "45": 0,
+    "46": 0,
+    "47": 0
+   },
+   "Noir": {
+    "36": 0,
+    "37": 4,
+    "38": 6,
+    "39": 4,
+    "40": 9,
+    "41": 11,
+    "42": 10,
+    "43": 7,
+    "44": 3,
+    "45": 5,
+    "46": 6,
+    "47": 0
+   }
+  },
+  "line": "Drift Knit",
+  "style": "Légère, façon chaussette",
+  "fit": "Ajusté : pointure habituelle, la plus petite si vous êtes entre deux.",
+  "materials": "Maille tricotée en polyester recyclé, col élastique, lacets plats ; semelle mousse monobloc. Environ 250 g en 42. Lacets 120 cm.",
+  "description": "Notre sneaker la plus légère, respirante mais pas déperlante. Jamais en machine. Fabriquée au Vietnam.",
+  "end_of_line": [
+   "Gris chiné"
+  ],
+  "sizes": {
+   "36": 0,
+   "37": 4,
+   "38": 8,
+   "39": 6,
+   "40": 11,
+   "41": 13,
+   "42": 12,
+   "43": 9,
+   "44": 5,
+   "45": 5,
+   "46": 6,
+   "47": 0
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-DROP-VLDL",
+  "name": "Volt Low « Lumières de Lyon »",
+  "category": "sneakers",
+  "price": 189.0,
+  "colorways": [
+   "Bleu nuit / or"
+  ],
+  "stock_by_colorway": {
+   "Bleu nuit / or": {
+    "36": 0,
+    "37": 0,
+    "38": 0,
+    "38,5": 0,
+    "39": 0,
+    "39,5": 0,
+    "40": 0,
+    "40,5": 0,
+    "41": 0,
+    "41,5": 0,
+    "42": 0,
+    "42,5": 0,
+    "43": 0,
+    "43,5": 0,
+    "44": 0,
+    "44,5": 0,
+    "45": 0,
+    "46": 0,
+    "47": 0
+   }
+  },
+  "line": "Volt Low",
+  "style": "Basse urbaine",
+  "fit": "Taille petit, coupe étroite : prenez une demi-pointure au-dessus.",
+  "materials": "Cuir de vachette lisse, doublure textile, semelle de propreté amovible ; cupsole caoutchouc cousue. Environ 410 g en 42. Lacets 120 cm.",
+  "description": "Édition limitée à 600 paires sur la base de la Volt Low, chaussant identique. Une paire par client, jamais réassortie. Ni code promo, ni paiement en 3 fois, ni express. Retour gratuit sous 30 jours comme les autres articles ; échange seulement si la pointure voulue est en stock.",
+  "limited": true,
+  "drop_date": "2025-12-05",
+  "max_per_customer": 1,
+  "edition_size": 600,
+  "restock_ever": false,
+  "promo_codes": false,
+  "installments": false,
+  "express": false,
+  "sizes": {
+   "36": 0,
+   "37": 0,
+   "38": 0,
+   "38,5": 0,
+   "39": 0,
+   "39,5": 0,
+   "40": 0,
+   "40,5": 0,
+   "41": 0,
+   "41,5": 0,
+   "42": 0,
+   "42,5": 0,
+   "43": 0,
+   "43,5": 0,
+   "44": 0,
+   "44,5": 0,
+   "45": 0,
+   "46": 0,
+   "47": 0
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-DROP-C76CNT",
+  "name": "Court 76 « Atelier Canut »",
+  "category": "sneakers",
+  "price": 219.0,
+  "colorways": [
+   "Écru / soie violette"
+  ],
+  "stock_by_colorway": {
+   "Écru / soie violette": {
+    "36": 0,
+    "37": 0,
+    "38": 1,
+    "39": 0,
+    "40": 0,
+    "41": 0,
+    "42": 0,
+    "43": 0,
+    "44": 1,
+    "45": 0,
+    "46": 2,
+    "47": 0
+   }
+  },
+  "line": "Court 76",
+  "style": "Tennis rétro",
+  "fit": "Normal, avant-pied généreux : le modèle le plus adapté aux pieds larges.",
+  "materials": "Cuir pleine fleur, empiècement daim à l'avant-pied, perforations ; cupsole en gomme. Environ 420 g en 42. Lacets 120 cm.",
+  "description": "Édition limitée à 400 paires sur la base de la Court 76, chaussant identique. Une paire par client, jamais réassortie. Ni code promo, ni paiement en 3 fois, ni express. Retour gratuit sous 30 jours comme les autres articles ; échange seulement si la pointure voulue est en stock.",
+  "limited": true,
+  "drop_date": "2026-02-26",
+  "max_per_customer": 1,
+  "edition_size": 400,
+  "restock_ever": false,
+  "promo_codes": false,
+  "installments": false,
+  "express": false,
+  "sizes": {
+   "36": 0,
+   "37": 0,
+   "38": 1,
+   "39": 0,
+   "40": 0,
+   "41": 0,
+   "42": 0,
+   "43": 0,
+   "44": 1,
+   "45": 0,
+   "46": 2,
+   "47": 0
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-DROP-AMNP",
+  "name": "Aero Mid « Nuit polaire »",
+  "category": "sneakers",
+  "price": 199.0,
+  "colorways": [
+   "Bleu glacier / blanc"
+  ],
+  "stock_by_colorway": {
+   "Bleu glacier / blanc": {
+    "36": 0,
+    "37": 0,
+    "38": 0,
+    "39": 0,
+    "40": 0,
+    "41": 0,
+    "42": 0,
+    "43": 0,
+    "44": 0,
+    "45": 0,
+    "46": 0,
+    "47": 0
+   }
+  },
+  "line": "Aero Mid",
+  "style": "Montante",
+  "fit": "Normal en longueur mais étroit : pour un pied large, prenez la pointure au-dessus.",
+  "materials": "Cuir lisse et daim, col rembourré ; semelle caoutchouc avec léger amorti au talon. Environ 480 g en 42. Lacets 140 cm.",
+  "description": "Drop annoncé pour le 20/03/2026 à 10 h. Édition limitée à 500 paires sur la base de la Aero Mid, chaussant identique. Une paire par client, jamais réassortie. Ni code promo, ni paiement en 3 fois, ni express. Retour gratuit sous 30 jours comme les autres articles ; échange seulement si la pointure voulue est en stock.",
+  "limited": true,
+  "drop_date": "2026-03-20",
+  "max_per_customer": 1,
+  "edition_size": 500,
+  "restock_ever": false,
+  "promo_codes": false,
+  "installments": false,
+  "express": false,
+  "on_sale": false,
+  "sizes": {
+   "36": 0,
+   "37": 0,
+   "38": 0,
+   "39": 0,
+   "40": 0,
+   "41": 0,
+   "42": 0,
+   "43": 0,
+   "44": 0,
+   "45": 0,
+   "46": 0,
+   "47": 0
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-HOODIE",
+  "name": "Hoodie Essential",
+  "category": "vêtements",
+  "price": 79.0,
+  "colorways": [
+   "Gris chiné",
+   "Noir",
+   "Bordeaux"
+  ],
+  "stock_by_colorway": {
+   "Gris chiné": {
+    "XS": 9,
+    "S": 13,
+    "M": 12,
+    "L": 16,
+    "XL": 11,
+    "XXL": 4
+   },
+   "Noir": {
+    "XS": 5,
+    "S": 13,
+    "M": 0,
+    "L": 2,
+    "XL": 13,
+    "XXL": 8
+   },
+   "Bordeaux": {
+    "XS": 4,
+    "S": 11,
+    "M": 17,
+    "L": 13,
+    "XL": 11,
+    "XXL": 9
+   }
+  },
+  "restock_by_colorway": {
+   "Noir": {
+    "M": "2026-03-25"
+   }
+  },
+  "materials": "Molleton 400 g/m², 80 % coton bio, 20 % polyester recyclé.",
+  "fit": "Oversize : votre taille habituelle pour un effet ample.",
+  "description": "Sweat à capuche doublée, poche kangourou. Personnalisable par une broderie (12 caractères max, 4 couleurs de fil, +12 €, +3 jours ouvrés) : article personnalisé ni repris ni échangé.",
+  "embroidery": {
+   "price": 12.0,
+   "max_characters": 12,
+   "extra_days": 3,
+   "returnable": false
+  },
+  "sizes": {
+   "XS": 18,
+   "S": 37,
+   "M": 29,
+   "L": 31,
+   "XL": 35,
+   "XXL": 21
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-TEECORE",
+  "name": "T-shirt Core",
+  "category": "vêtements",
+  "price": 35.0,
+  "colorways": [
+   "Blanc",
+   "Noir",
+   "Bleu Kixora"
+  ],
+  "stock_by_colorway": {
+   "Blanc": {
+    "XS": 9,
+    "S": 8,
+    "M": 13,
+    "L": 17,
+    "XL": 12,
+    "XXL": 5
+   },
+   "Noir": {
+    "XS": 8,
+    "S": 9,
+    "M": 13,
+    "L": 17,
+    "XL": 9,
+    "XXL": 7
+   },
+   "Bleu Kixora": {
+    "XS": 0,
+    "S": 11,
+    "M": 16,
+    "L": 15,
+    "XL": 8,
+    "XXL": 7
+   }
+  },
+  "materials": "Jersey 180 g/m², 100 % coton bio prérétréci.",
+  "fit": "Coupe droite.",
+  "description": "T-shirt col rond, petit logo brodé. Rétrécissement inférieur à 3 % en respectant l'entretien.",
+  "sizes": {
+   "XS": 17,
+   "S": 28,
+   "M": 42,
+   "L": 49,
+   "XL": 29,
+   "XXL": 19
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-TRACKPANT",
+  "name": "Track Pant",
+  "category": "vêtements",
+  "price": 69.0,
+  "colorways": [
+   "Noir",
+   "Gris anthracite"
+  ],
+  "stock_by_colorway": {
+   "Noir": {
+    "XS": 0,
+    "S": 9,
+    "M": 14,
+    "L": 13,
+    "XL": 10,
+    "XXL": 7
+   },
+   "Gris anthracite": {
+    "XS": 0,
+    "S": 11,
+    "M": 14,
+    "L": 15,
+    "XL": 9,
+    "XXL": 6
+   }
+  },
+  "restock_by_colorway": {
+   "Noir": {
+    "XS": "2026-03-25"
+   },
+   "Gris anthracite": {
+    "XS": "2026-03-25"
+   }
+  },
+  "materials": "Tissu technique 88 % polyamide, 12 % élasthanne, déperlant.",
+  "fit": "Coupe fuselée, taille élastique à cordon, chevilles resserrées.",
+  "description": "Pantalon de survêtement, deux poches zippées.",
+  "sizes": {
+   "XS": 0,
+   "S": 20,
+   "M": 28,
+   "L": 28,
+   "XL": 19,
+   "XXL": 13
+  },
+  "restock": {
+   "XS": "2026-03-25"
+  },
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-COACH",
+  "name": "Veste Coach",
+  "category": "vêtements",
+  "price": 119.0,
+  "colorways": [
+   "Bleu nuit",
+   "Kaki"
+  ],
+  "stock_by_colorway": {
+   "Bleu nuit": {
+    "XS": 8,
+    "S": 11,
+    "M": 15,
+    "L": 12,
+    "XL": 12,
+    "XXL": 8
+   },
+   "Kaki": {
+    "XS": 6,
+    "S": 8,
+    "M": 13,
+    "L": 13,
+    "XL": 8,
+    "XXL": 4
+   }
+  },
+  "materials": "Nylon déperlant, doublure mesh.",
+  "fit": "Droite, légèrement ample : votre taille habituelle, même avec un hoodie dessous.",
+  "description": "Veste légère à boutons-pression. Personnalisable par une broderie (+12 €, non retournable).",
+  "embroidery": {
+   "price": 12.0,
+   "max_characters": 12,
+   "extra_days": 3,
+   "returnable": false
+  },
+  "sizes": {
+   "XS": 14,
+   "S": 19,
+   "M": 28,
+   "L": 25,
+   "XL": 20,
+   "XXL": 12
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-SOCKS3",
+  "name": "Chaussettes par 3",
+  "category": "accessoires",
+  "price": 15.0,
+  "colorways": [
+   "Blanc, gris, noir"
+  ],
+  "stock_by_colorway": {
+   "Blanc, gris, noir": {
+    "35-38": 25,
+    "39-42": 43,
+    "43-47": 24
+   }
+  },
+  "materials": "Coton peigné bio, renfort talon et pointe.",
+  "description": "Lot de 3 paires mi-hautes. Reprises uniquement dans leur emballage d'origine non ouvert.",
+  "sizes": {
+   "35-38": 25,
+   "39-42": 43,
+   "43-47": 24
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-LACETS",
+  "name": "Lacets",
+  "category": "accessoires",
+  "price": 9.0,
+  "colorways": [
+   "Blanc",
+   "Noir"
+  ],
+  "stock_by_colorway": {
+   "Blanc": {
+    "120 cm": 31,
+    "140 cm": 32
+   },
+   "Noir": {
+    "120 cm": 33,
+    "140 cm": 29
+   }
+  },
+  "materials": "Coton ciré, lacets plats, vendus par paire.",
+  "description": "120 cm : Kix Runner 01, Volt Low, Court 76, Drift Knit. 140 cm : Aero Mid, Terra Trail.",
+  "sizes": {
+   "120 cm": 64,
+   "140 cm": 61
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-KIT",
+  "name": "Kit d'entretien",
+  "category": "accessoires",
+  "price": 24.9,
+  "colorways": [
+   "-"
+  ],
+  "stock_by_colorway": {
+   "-": {
+    "TU": 38
+   }
+  },
+  "materials": "Brosse souple, nettoyant doux 125 ml sans solvant, chiffon microfibre, gomme à daim.",
+  "description": "Convient à toutes les sneakers Kixora ; pas de nettoyant mouillé sur le daim.",
+  "sizes": {
+   "TU": 38
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-DAYPACK",
+  "name": "Sac Daypack",
+  "category": "accessoires",
+  "price": 59.0,
+  "colorways": [
+   "Noir",
+   "Bleu nuit"
+  ],
+  "stock_by_colorway": {
+   "Noir": {
+    "TU": 0
+   },
+   "Bleu nuit": {
+    "TU": 0
+   }
+  },
+  "restock_by_colorway": {
+   "Noir": {
+    "TU": "2026-03-19"
+   },
+   "Bleu nuit": {
+    "TU": "2026-03-19"
+   }
+  },
+  "materials": "Nylon recyclé déperlant.",
+  "description": "Sac à dos 20 L, poche matelassée pour ordinateur 15 pouces, poche avant zippée.",
+  "sizes": {
+   "TU": 0
+  },
+  "restock": {
+   "TU": "2026-03-19"
+  },
+  "shipping_delay_days": 1
+ },
+ {
+  "reference": "KX-GIFT",
+  "name": "Carte cadeau Kixora",
+  "category": "cartes cadeaux",
+  "price": 0.0,
+  "colorways": [
+   "numérique"
+  ],
+  "stock_by_colorway": {
+   "numérique": {
+    "montant libre": 999
+   }
+  },
+  "description": "Carte numérique envoyée par e-mail, de 25 à 300 € par tranche de 5 €, code à 16 caractères, valable 1 an, 2 cartes au plus par commande. Ni reprise ni remboursée.",
+  "gift_card": true,
+  "amount_min": 25,
+  "amount_max": 300,
+  "amount_step": 5,
+  "validity_months": 12,
+  "returnable": false,
+  "sizes": {
+   "montant libre": 999
+  },
+  "restock": {},
+  "shipping_delay_days": 1
+ }
+]

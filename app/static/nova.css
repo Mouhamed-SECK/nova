@@ -1,0 +1,176 @@
+/* Charte Kixora · Nova (projet-fil-rouge/nova/CHARTE.md) : blanc, typographie, couleurs de rôle, aucun emoji ni dégradé. */
+@font-face { font-family: Outfit; font-weight: 500; src: url(/static/fonts/Outfit-500.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Outfit; font-weight: 700; src: url(/static/fonts/Outfit-700.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url(/static/fonts/IBMPlexSans-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url(/static/fonts/IBMPlexSans-500.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; src: url(/static/fonts/IBMPlexSans-600.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; src: url(/static/fonts/IBMPlexMono-500.woff2) format("woff2"); font-display: swap; }
+
+:root { --ink: #1C1E22; --slate: #6B6E74; --line: #E4E3DE; --paper: #FFFFFF; --chalk: #F4F3F0;
+  --nova: #5B52A0; --nova-soft: #EEEDF6; --client: #0F7B8A; --ok: #2E7D4F; --ok-soft: #EAF3EE; --warn: #A8741A;
+  --err: #B3261E; --err-soft: #FBEDEC; --column: 720px; --radius: 18px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 "IBM Plex Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--nova); outline-offset: 2px; }
+
+/* ---------- En-tête (commun au chat et à la page des conseillers) ---------- */
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; border-bottom: 1px solid var(--line);
+  background: var(--paper); position: relative; z-index: 5; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo { font: 700 20px/1 Outfit, sans-serif; letter-spacing: .08em; }
+.sep { width: 1px; height: 18px; background: var(--line); }
+.service { color: var(--slate); font-size: 14px; }
+.who { display: flex; align-items: center; gap: 8px; color: var(--slate); font-size: 14px; position: relative; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+
+/* ---------- Champs et boutons ---------- */
+label { font-size: 13px; font-weight: 500; margin-top: 10px; }
+input, textarea { font: inherit; color: var(--ink); background: var(--chalk); border: 1px solid transparent; border-radius: 10px; padding: 12px 14px; outline: none; }
+input:focus, textarea:focus { border-color: var(--nova); background: var(--paper); }
+input:focus-visible, textarea:focus-visible { outline: none; }
+button { font: 500 15px "IBM Plex Sans", sans-serif; border-radius: 10px; padding: 10px 18px; cursor: pointer; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); transition: background-color .15s, border-color .15s; }
+button:hover:not(:disabled) { border-color: #CFCDC6; }
+button.primary { background: var(--nova); border-color: var(--nova); color: #fff; }
+button.primary:hover:not(:disabled) { background: #4E4690; border-color: #4E4690; }
+button.danger { background: var(--err); border-color: var(--err); color: #fff; }
+button.link { border: 0; background: none; padding: 4px 6px; font-size: 13px; color: var(--slate); text-decoration: underline; }
+button:disabled { opacity: .45; cursor: default; }
+.icon-btn { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--slate); }
+.icon-btn:hover { background: var(--chalk); }
+.icon-btn svg { fill: currentColor; }
+
+/* ---------- Connexion ---------- */
+.login-wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+.login { padding: 72px 0; max-width: 420px; }
+.login h1 { font: 700 40px/1.1 Outfit, sans-serif; margin: 0 0 12px; }
+.lead { color: var(--slate); margin: 0 0 32px; }
+.login form { display: grid; gap: 8px; }
+.login button { margin-top: 18px; justify-self: start; }
+.error { color: var(--err); font-size: 14px; min-height: 1.4em; margin: 6px 0 0; }
+.note { color: var(--slate); font-size: 13px; margin-top: 40px; }
+
+/* ---------- Le chat : en-tête fixe, conversation qui défile, saisie en bas ---------- */
+body.chat-page { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+body.chat-page .login-wrap { overflow-y: auto; flex: 1; width: 100%; }
+.chat { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.scroller { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+.column { max-width: var(--column); margin: 0 auto; padding: 0 20px; width: 100%; }
+
+.who-name { color: var(--ink); font-weight: 500; }
+.menu { position: absolute; top: 44px; right: 0; min-width: 230px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+  padding: 6px; box-shadow: 0 8px 28px rgba(28, 30, 34, .10); display: grid; }
+.menu button { border: 0; text-align: left; padding: 10px 12px; font-size: 14px; border-radius: 8px; background: none; }
+.menu button:hover { background: var(--chalk); }
+.menu #forget { color: var(--err); }
+
+.intro { display: flex; gap: 14px; align-items: flex-start; padding: 28px 0 20px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.intro-name { font: 700 18px/1.2 Outfit, sans-serif; margin: 2px 0 4px; }
+.intro-sub { color: var(--slate); font-size: 14px; margin: 0; max-width: 520px; }
+
+.avatar { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--nova); color: #fff; display: grid; place-items: center;
+  font: 700 13px/1 Outfit, sans-serif; }
+.avatar.large { width: 44px; height: 44px; font-size: 19px; }
+
+.thread { list-style: none; margin: 0; padding: 0 0 8px; display: flex; flex-direction: column; }
+.day { align-self: center; color: var(--slate); font-size: 12px; margin: 10px 0 14px; }
+
+/* Un message : une rangée (avatar + bulle), les messages qui se suivent du même auteur sont regroupés */
+.msg { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; max-width: 100%; }
+.msg.cont { margin-top: 4px; }
+.msg .avatar { visibility: hidden; }
+.msg.nova:not(.cont) .avatar { visibility: visible; }
+.msg.client { flex-direction: row-reverse; }
+.msg.client .avatar { display: none; }
+.stack { display: flex; flex-direction: column; min-width: 0; max-width: min(78%, 560px); }
+.msg.client .stack { align-items: flex-end; }
+.bubble { padding: 10px 14px; border-radius: var(--radius); white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.nova .bubble { background: var(--chalk); color: var(--ink); border-top-left-radius: 6px; }
+.msg.client .bubble { background: var(--client); color: #fff; border-top-right-radius: 6px; }
+.bubble .num { font: 500 .92em "IBM Plex Mono", monospace; letter-spacing: -.01em; }
+.meta { font-size: 12px; color: var(--slate); margin: 4px 6px 0; display: none; gap: 6px; align-items: center; }
+.msg.last .meta { display: flex; }
+.msg.failed .bubble { opacity: .55; }
+.msg.failed .meta { display: flex; color: var(--err); }
+.meta .retry { border: 0; background: none; color: var(--err); padding: 0; font-size: 12px; text-decoration: underline; }
+
+/* Les sources d'une réponse documentaire (étape 5) */
+.sources { display: flex; flex-direction: column; gap: 2px; margin: 8px 6px 0; font-size: 13px; }
+.sources span { font: 600 10px/1 "IBM Plex Sans", sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--slate); margin-bottom: 4px; }
+.sources a { color: var(--nova); text-decoration: none; align-self: flex-start; border-bottom: 1px solid var(--line); }
+.sources a:hover { border-bottom-color: var(--nova); }
+
+/* « Nova rédige » : trois points gris qui s'allument à tour de rôle, sans rebond */
+.typing .bubble { display: flex; align-items: center; gap: 5px; padding: 14px 16px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--slate); opacity: .25; animation: pulse 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .2s; }
+.typing i:nth-child(3) { animation-delay: .4s; }
+.typing em { font-style: normal; font-size: 13px; color: var(--slate); margin-left: 6px; }
+@keyframes pulse { 30% { opacity: .8; } 60%, 100% { opacity: .25; } }
+
+/* La carte d'action (étape 6) : ce que Nova a préparé, en attente de la décision du client */
+.action { margin: 12px 0 0 38px; max-width: 420px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--paper); }
+.action h3 { font: 600 15px/1.3 Outfit, sans-serif; margin: 0; padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex;
+  justify-content: space-between; align-items: center; gap: 12px; }
+.action h3 small { font: 400 12px "IBM Plex Sans", sans-serif; color: var(--warn); }
+.action dl { margin: 0; padding: 10px 16px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14px; }
+.action dt { color: var(--slate); }
+.action dd { margin: 0; font-family: "IBM Plex Mono", monospace; font-size: 13px; text-align: right; }
+.action .buttons { display: flex; gap: 8px; padding: 0 16px 14px; }
+.action .buttons button { flex: 1; }
+.action .result { padding: 10px 16px; font-size: 14px; font-weight: 500; }
+.action.done-ok .result { background: var(--ok-soft); color: var(--ok); }
+.action.done-no .result { background: var(--err-soft); color: var(--err); }
+
+/* Suggestions au début d'une conversation */
+/* Le conseil de pointure (étape 3) : la carte reprend le style des cartes d'action */
+.size-card { padding-bottom: 4px; }
+.size-card .size { font: 700 44px/1 Outfit, sans-serif; color: var(--nova); margin: 14px 16px 6px; }
+.size-card .why { margin: 0 16px 8px; font-size: 14px; }
+.size-card .votes { margin: 0 16px 12px; font-size: 12px; color: var(--slate); }
+.choices { list-style: none; }
+.suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px 38px; }
+.suggestions button { font-size: 14px; padding: 8px 14px; border-radius: 999px; color: var(--nova); border-color: #D7D4EA; }
+.suggestions button:hover { background: var(--nova-soft); border-color: var(--nova); }
+
+.to-bottom { position: absolute; right: 50%; transform: translateX(50%); bottom: 112px; width: 38px; height: 38px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; box-shadow: 0 4px 16px rgba(28, 30, 34, .12); }
+.to-bottom svg, .send svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* La saisie */
+.composer-wrap { border-top: 1px solid var(--line); background: var(--paper); padding: 12px 0 max(10px, env(safe-area-inset-bottom)); }
+.compose { display: flex; align-items: flex-end; gap: 8px; }
+.compose textarea { flex: 1; resize: none; max-height: 180px; line-height: 1.45; border-radius: 22px; padding: 11px 18px; }
+.send { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center; background: var(--nova);
+  border-color: var(--nova); color: #fff; }
+.send:disabled { background: var(--line); border-color: var(--line); color: var(--slate); opacity: 1; }
+.hint { display: flex; justify-content: space-between; color: var(--slate); font-size: 12px; margin-top: 6px; padding-left: 38px; }
+.count.near { color: var(--warn); }
+
+/* La fenêtre de confirmation (effacement) */
+.dialog { border: 0; border-radius: 16px; padding: 24px; width: min(420px, calc(100vw - 32px)); max-width: none; box-shadow: 0 16px 48px rgba(28, 30, 34, .18); }
+.dialog::backdrop { background: rgba(28, 30, 34, .35); }
+.dialog h2 { font: 700 20px/1.25 Outfit, sans-serif; margin: 0 0 8px; }
+.dialog p { color: var(--slate); margin: 0 0 20px; font-size: 15px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 600px) {
+  .bar { padding: 12px 16px; }
+  .service, .sep { display: none; }
+  .column { padding: 0 12px; }
+  .stack { max-width: 86%; }
+  .hint span:first-child { display: none; }
+  .hint, .suggestions { padding-left: 0; margin-left: 0; }
+  .action { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing i { animation: none; opacity: .5; }
+}
+
+/* Un message du système (erreur, plafond atteint) : au centre, discret */
+.sys { align-self: center; text-align: center; max-width: 520px; color: var(--err); background: var(--err-soft); font-size: 13px;
+  padding: 6px 12px; border-radius: 8px; margin: 12px 0 4px; }

@@ -1,0 +1,18 @@
+# Les secrets : le fichier .env n'est jamais versionné (seul le modèle .env.example l'est)
+.env
+.env.*
+!.env.example
+# L'environnement Python et les caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+# Ce qui se régénère : le centre d'aide construit (mkdocs build) et les résultats des évaluations
+docs-kixora/site/
+data/resultats-*.json
+# Les fichiers des systèmes et des éditeurs
+.DS_Store
+.idea/
