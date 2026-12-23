@@ -87,7 +87,17 @@ def _delay_note(order: dict) -> str | None:
 @tool
 def get_order(order_number: str, runtime: ToolRuntime[NovaContext]) -> str:
     """Le statut d'une commande du client connecté : articles, transporteur, suivi, dates, retard, retour ou remboursement."""
-    raise NotImplementedError('Étape 6 · à vous : _own_order (seulement les commandes du client connecté), puis les champs utiles en JSON et la règle de retard')
+    o = _own_order(runtime.context, order_number)
+    if not o:
+        return _not_found(order_number)
+    keep = {k: o.get(k) for k in ("number", "order_date", "status", "items", "total", "shipping_method", "carrier", "ship_date",
+                                  "estimated_delivery_date", "delivery_date", "relay_point", "customs_to_pay_chf", "partial_shipment",
+                                  "shipments", "return", "refunds", "cancellation", "return_request_refused") if o.get(k) not in (None, [], {})}
+    keep["payment"] = o["payment"].get("method")
+    keep["dernier_suivi"] = o.get("tracking_events", [])[-3:]
+    if note := _delay_note(o):
+        keep["regle_retard"] = note
+    return json.dumps(keep, ensure_ascii=False, default=str)
 
 
 @tool
@@ -132,7 +142,40 @@ def request_return(order_number: str, reason: str, runtime: ToolRuntime[NovaCont
                    condition: str = "neuf") -> str:
     """Prépare le retour d'une commande livrée (ou de certains articles : leurs noms dans items). condition : « neuf », « porté »
     (le client dit les avoir portées dehors) ou « défectueux ». Rien n'est enregistré avant la confirmation du client."""
-    raise NotImplementedError("Étape 6 · à vous : vérifier : commande du client, livrée, sans retour, délai de 30 jours, articles retournables, seuil de 300 € ; puis _prepare (rien n'est enregistré)")
+    ctx = runtime.context
+    if condition.startswith("port"):
+        return ("Un article porté n'est pas accepté dans le retour sous 30 jours (il est refusé au contrôle). Dans les 14 jours après la "
+                "livraison, le droit de rétractation s'applique, avec un remboursement diminué de la perte de valeur ; en cas de défaut, "
+                "c'est la garantie légale de conformité : proposez un conseiller.")
+    if condition.startswith("d"):
+        return "Un article défectueux relève de la garantie légale de conformité : utilisez escalate_to_human (un conseiller traite le défaut sous 1 jour ouvré)."
+    o = _own_order(ctx, order_number)
+    if not o:
+        return _not_found(order_number)
+    if o["status"] not in ("livrée",):
+        return f"Commande {o['number']} au statut « {o['status']} » : un retour n'est possible que pour une commande livrée."
+    if o.get("return"):
+        return f"Un retour existe déjà pour la commande {o['number']} ({o['return'].get('return_id')}, {o['return'].get('status')})."
+    deadline = date.fromisoformat(o["delivery_date"]) + timedelta(days=RETURN_WINDOW_DAYS)
+    if TODAY > deadline:
+        return (f"Délai de retour dépassé : livrée le {o['delivery_date']}, retour possible jusqu'au {deadline} inclus. "
+                "Seul un défaut reste couvert (garantie légale de conformité, 2 ans) : proposez un conseiller si c'est le cas.")
+    chosen = [it for it in o["items"] if not items or any(_norm(x) in _norm(it["name"] + it.get("colorway", "")) for x in items)]
+    refused = [it for it in chosen if it.get("final_sale") or it.get("embroidery") or it["reference"] == "KX-GIFT"]
+    ok = [it for it in chosen if it not in refused]
+    if not ok:
+        return ("Aucun de ces articles n'est retournable : " + ", ".join(
+            f"{it['name']} ({'vente finale' if it.get('final_sale') else 'personnalisé' if it.get('embroidery') else 'carte cadeau'})" for it in refused) +
+            ". Pour un article en vente finale, seul le droit de rétractation de 14 jours s'applique, retour à la charge du client.")
+    amount = round(sum(it["unit_price"] * it["quantity"] for it in ok), 2)
+    if amount > ADVISOR_THRESHOLD:
+        return f"Retour de {eur(amount)} : au-delà de {eur(ADVISOR_THRESHOLD, 0)}, un conseiller doit le valider. Utilisez escalate_to_human."
+    _prepare(ctx, "retour", {"order": o["number"], "items": [f"{it['name']} {it['colorway']} {it['size']}" for it in ok],
+                                         "amount": amount, "reason": reason, "deadline": str(deadline)})
+    note = (" Non retournables dans cette commande : " + ", ".join(it["name"] for it in refused) + ".") if refused else ""
+    return (f"Retour préparé (en attente de confirmation du client) : {', '.join(it['name'] + ' ' + it['size'] for it in ok)}, "
+            f"remboursement de {eur(amount)} après réception et contrôle, sur le moyen de paiement d'origine.{note} "
+            f"Demandez au client de confirmer avec le bouton Confirmer.")
 
 
 @tool
@@ -169,7 +212,15 @@ def place_order(product: str, size: str, quantity: int, runtime: ToolRuntime[Nov
 def escalate(ctx: NovaContext, summary: str) -> int:
     """Passe le ticket de la conversation à « transmis à un conseiller » (ou le crée) ; copie dans Jira une seule fois. Renvoie son numéro.
     Appelée par l'outil escalate_to_human, et par le garde-fou des montants (étape 4) : une promesse de transmission est toujours tenue."""
-    ticket_id = None  # À vous (étape 6) : mettre à jour le ticket ouvert de la conversation (ou en créer un) au statut « transmis à un conseiller » ; garder son numéro dans ticket_id
+    thread_id = ctx.thread_id or f"client-{ctx.customer_id}"
+    with ctx.pool.connection() as conn:
+        row = conn.execute("UPDATE tickets SET status = 'transmis à un conseiller', summary = %s WHERE thread_id = %s AND status <> 'résolu' "
+                           "RETURNING id", (summary, thread_id)).fetchone()
+        if not row:
+            row = conn.execute("INSERT INTO tickets (customer_id, thread_id, category, urgency, summary, status) "
+                               "VALUES (%s, %s, 'complaint', 'normale', %s, 'transmis à un conseiller') RETURNING id",
+                               (ctx.customer_id, thread_id, summary)).fetchone()
+    ticket_id = row["id"]
     with ctx.pool.connection() as conn:          # option : sans configuration, rien ne part ; un ticket n'est copié qu'une fois
         copied = conn.execute("SELECT external_ref FROM tickets WHERE id = %s", (ticket_id,)).fetchone()["external_ref"]
     if not copied and (key := jira.create_issue(f"[Nova] {summary}", f"Ticket Nova {ticket_id} · client {ctx.customer_id}")):
