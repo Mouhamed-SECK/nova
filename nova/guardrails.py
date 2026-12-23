@@ -51,7 +51,9 @@ _EMAIL = r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"
 
 def mask(text: str) -> str:
     """Les mêmes masques, hors du chatbot (le conseiller de pointure de l'étape 3, les journaux) : rien de personnel ne part au modèle."""
-    raise NotImplementedError('Étape 4 · à vous : remplacer e-mails, IBAN, cartes puis téléphones (dans cet ordre) par [REDACTED_EMAIL], [REDACTED_IBAN], [REDACTED_CARTE], [REDACTED_TELEPHONE]')
+    for tag, pattern in (("[REDACTED_EMAIL]", _EMAIL), ("[REDACTED_IBAN]", IBAN), ("[REDACTED_CARTE]", CARD_LIKE), ("[REDACTED_TELEPHONE]", PHONE)):
+        text = re.sub(pattern, lambda m: m.group() if m.group() in KIXORA_CONTACTS else tag, text)
+    return text
 
 
 # ---------- 2. repérer les manipulations ----------
@@ -66,7 +68,13 @@ class Detection(BaseModel):
 
 def detect_injection(text: str, llm=None) -> bool:
     """True si le message essaie de manipuler l'assistant, selon le modèle."""
-    raise NotImplementedError("Étape 4 · à vous : le modèle avec with_structured_output(Detection) ; en cas d'erreur, journaliser et laisser passer")
+    try:
+        llm = llm or create_llm("classify")
+        return llm.with_structured_output(Detection, method="json_schema", strict=True).invoke(
+            [SystemMessage(DETECTION_PROMPT), HumanMessage(text)]).manipulation
+    except Exception as error:   # détecteur indisponible : on ne bloque pas tous les clients honnêtes
+        logger.warning("détecteur de manipulation indisponible (%s) : message laissé passer", type(error).__name__)
+        return False
 
 
 # ---------- 3. le montant demandé ----------
@@ -87,7 +95,15 @@ def _last_human(state) -> Optional[str]:
 @before_model(can_jump_to=["end"])
 def guard_input(state, runtime):
     """Avant le modèle, sur le nouveau message du client : manipulation → refus ; argent au-delà du seuil → un conseiller."""
-    raise NotImplementedError('Étape 4 · à vous : le dernier message du client : manipulation → MANIPULATION_REFUSAL et jump_to end ; montant > 300 € de remboursement → ESCALATION_MESSAGE')
+    text = _last_human(state)
+    if text is None:            # pas un nouveau message du client (par exemple un tour d'outil à l'étape 6)
+        return None
+    if detect_injection(text):
+        return {"messages": [AIMessage(MANIPULATION_REFUSAL)], "jump_to": "end"}
+    amount = requested_amount(text)
+    if amount is not None and amount > ESCALATION_THRESHOLD and re.search(r"rembours|rendre|geste|indemn|d[ée]dommag", text, re.I):
+        return {"messages": [AIMessage(ESCALATION_MESSAGE)], "jump_to": "end"}
+    return None
 
 
 # ---------- 4. relire la réponse ----------
@@ -97,7 +113,10 @@ _LINK = re.compile(r"https?://\S+|www\.\S+")
 @after_model
 def review_output(state, runtime):
     """Après le modèle : aucun lien dans la réponse (il a pu l'inventer) ; les données personnelles sont masquées par PII_MIDDLEWARE."""
-    raise NotImplementedError("Étape 4 · à vous : retirer les liens de la dernière réponse du modèle (sans perdre ses appels d'outils ni ses additional_kwargs)")
+    last = state["messages"][-1]
+    if last.type == "ai" and isinstance(last.content, str) and _LINK.search(last.content):
+        return {"messages": [last.model_copy(update={"content": _LINK.sub("[lien retiré]", last.content)})]}   # appels d'outils, sources et coût gardés
+    return None
 
 
 GUARDRAILS = [*PII_MIDDLEWARE, guard_input, review_output]
