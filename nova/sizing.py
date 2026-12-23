@@ -77,23 +77,41 @@ def transcript(messages: list[str]) -> str:
 # ---------- À écrire ----------
 def read_profile(messages: list[str], llm=None) -> FootProfile:
     """La fiche du client, lue dans ses messages par le modèle (température 0), avec les exemples de PROFILE_EXAMPLES."""
-    raise NotImplementedError('Étape 3 · à vous : create_llm("classify") (ou llm), with_structured_output(FootProfile, method="json_schema", strict=True), PROFILE_PROMPT suivi des exemples, puis transcript(messages)')
+    llm = llm or create_llm("classify")
+    examples = "\n\n".join(f"Messages :\nClient : {m}\nFiche : {f}" for m, f in PROFILE_EXAMPLES)
+    return llm.with_structured_output(FootProfile, method="json_schema", strict=True).invoke(
+        [SystemMessage(f"{PROFILE_PROMPT}\n\nExemples :\n\n{examples}"), HumanMessage(transcript(messages))])
 
 
 def advise(profile: FootProfile, llm=None) -> SizeAdvice:
     """Un conseil de pointure, raisonné sur la partie du guide qui concerne le modèle du client."""
-    raise NotImplementedError('Étape 3 · à vous : create_llm("chat") (ou llm) pour que les trois conseils puissent différer, with_structured_output(SizeAdvice, …), ADVICE_PROMPT et guide_for(profile.line) dans le message système, la fiche en JSON dans le message humain')
+    llm = llm or create_llm("chat")
+    return llm.with_structured_output(SizeAdvice, method="json_schema", strict=True).invoke(
+        [SystemMessage(f"{ADVICE_PROMPT}\n\nGuide des tailles de Kixora :\n\n{guide_for(profile.line)}"),
+         HumanMessage(f"Fiche : {profile.model_dump_json()}")])
 
 
 def missing_question(profile: FootProfile) -> Answer | None:
     """La question à poser si la fiche ne suffit pas pour conseiller ; None si elle suffit. C'est le code qui décide, pas le modèle."""
-    raise NotImplementedError('Étape 3 · à vous : pas de modèle → QUESTION_LINE (les six modèles en boutons) ; ni pointure ni longueur → QUESTION_SIZE ; Aero Mid sans rien sur la largeur → QUESTION_WIDTH (deux boutons) ; sinon None')
+    if profile.line is None:
+        return Answer("question", QUESTION_LINE, list(LINES))
+    if not profile.usual_size and not profile.foot_length_cm:
+        return Answer("question", QUESTION_SIZE)
+    if profile.line == "Aero Mid" and profile.wide_foot is None:
+        return Answer("question", QUESTION_WIDTH, ["Oui, plutôt large", "Non, pied fin ou normal"])
+    return None
 
 
 def decide(line: str, advices: list[SizeAdvice]) -> Answer:
     """La self-consistency, tranchée par le code : les pointures qui n'existent pas pour ce modèle sont écartées, puis il faut deux
     conseils sur trois d'accord. Sinon, on ne devine pas : on demande au client de mesurer son pied."""
-    raise NotImplementedError('Étape 3 · à vous : normaliser chaque pointure, écarter celles qui ne sont pas dans available_sizes(line), compter ; deux sur trois au moins → Answer("advice", …) avec l\'explication d\'un conseil majoritaire et « n sur 3 » ; sinon QUESTION_MEASURE')
+    valid = [(normalize(a.size), a) for a in advices if normalize(a.size) in available_sizes(line)]
+    counts = Counter(size for size, _ in valid).most_common()
+    if counts and counts[0][1] * 2 > len(advices):
+        size, n = counts[0]
+        explanation = next(a.explanation for s, a in valid if s == size)
+        return Answer("advice", explanation, line=line, size=size, votes=f"{n} sur {len(advices)}")
+    return Answer("question", QUESTION_MEASURE)
 
 
 def size_advice(messages: list[str], llm=None, votes: int = VOTES) -> Answer:

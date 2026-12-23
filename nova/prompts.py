@@ -46,9 +46,34 @@ PROFILE_PROMPT = (
     "Si le client hésite entre deux pointures, notez les deux (« 42 ou 43 »)."
 )
 
-PROFILE_EXAMPLES = []  # À vous (étape 3) : deux ou trois exemples (messages du client, fiche attendue en JSON) pour PROFILE_PROMPT, écrits pour le projet, jamais pris dans data/size_cases.json
+PROFILE_EXAMPLES = [
+    ("Bonjour, je voudrais des Drift Knit, je chausse du 44 en général.",
+     '{"line": "Drift Knit", "usual_size": "44", "foot_length_cm": null, "wide_foot": null, "thick_socks": false, "thick_insoles": false}'),
+    ("La Court 76 m'intéresse. J'ai le pied assez large et je fais du US 10 homme.",
+     '{"line": "Court 76", "usual_size": "US 10 homme", "foot_length_cm": null, "wide_foot": true, "thick_socks": false, "thick_insoles": false}'),
+    ("Mon pied mesure 24,1 cm, et je porte des semelles orthopédiques épaisses.",
+     '{"line": null, "usual_size": null, "foot_length_cm": 24.1, "wide_foot": null, "thick_socks": false, "thick_insoles": true}'),
+]
 
-ADVICE_PROMPT = ""  # À vous (étape 3) : la consigne du conseil : rôle, tâche, règles (s'appuyer seulement sur le guide, raisonner étape par étape, une pointure qui existe pour ce modèle), format, et un exemple raisonné
+ADVICE_PROMPT = """Rôle : vous êtes le conseiller de pointure de Kixora.
+
+Tâche : à partir de la fiche du client et du guide des tailles ci-dessous, conseillez UNE pointure Kixora pour le modèle demandé.
+
+Règles :
+- appuyez-vous uniquement sur le guide : le chaussant du modèle, ses demi-pointures, son tableau ;
+- raisonnez étape par étape avant de conclure : 1. la pointure de départ (pointure habituelle, convertie en pointure française
+  avec le tableau des équivalences si elle est en UK ou en US ; ou bien la longueur du pied, lue directement dans le tableau du
+  modèle, qui tient déjà compte de son chaussant) ; 2. le chaussant du modèle ; 3. le pied large, les chaussettes épaisses, les
+  semelles ; 4. une pointure qui existe pour ce modèle ;
+- ne conseillez jamais une demi-pointure pour un modèle qui n'en a pas.
+
+Format : la pointure en pointure française (« 42 », « 42,5 ») ; l'explication pour le client en une phrase, en le vouvoyant.
+
+Exemple :
+Fiche : {"line": "Volt Low", "usual_size": "US 10 homme", "foot_length_cm": null, "wide_foot": false, "thick_socks": false, "thick_insoles": false}
+Raisonnement : dans le tableau des équivalences, l'US 10 homme correspond au 44. La Volt Low taille petit : une demi-pointure au-dessus, 44,5. Elle existe en demi-pointures de 38,5 à 44,5 : le 44,5 existe.
+Pointure : 44,5
+Explication : La Volt Low taille petit, donc nous vous conseillons une demi-pointure au-dessus de votre 44 habituel."""
 
 
 
