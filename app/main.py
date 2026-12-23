@@ -30,6 +30,7 @@ from pydantic import BaseModel, Field
 from app import db
 from nova import agent
 from nova import sizing
+from nova.guardrails import GUARDRAILS, mask
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")   # Cloud Run range ces lignes dans Cloud Logging
 logger = logging.getLogger("nova")
@@ -49,7 +50,7 @@ def check_codes():
 async def lifespan(app: FastAPI):
     check_codes()
     app.state.pool = db.open_pool()
-    app.state.nova = agent.build_nova(db.checkpointer(app.state.pool))
+    app.state.nova = agent.build_nova(db.checkpointer(app.state.pool), middleware=GUARDRAILS)
     yield
     app.state.pool.close()
 
@@ -197,6 +198,7 @@ class SizeRequest(BaseModel):
 def size(body: SizeRequest, customer: str = Depends(current_customer)):
     """Le conseiller de pointure : un enchaînement de prompts fixé par le code (nova/sizing.py), à côté du chat."""
     messages = [m[:2000] for m in body.messages]   # la même limite qu'un message du chat
+    messages = [mask(m) for m in messages]   # le conseiller appelle le modèle hors du chatbot : les PIIMiddleware ne le protègent pas
     return sizing.size_advice(messages).__dict__
 
 

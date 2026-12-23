@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-STEP = 3
+STEP = 4
 ROOT = Path(__file__).resolve().parent
 KEYS = re.compile(r"sk-or-v1-[0-9a-f]{20,}|gsk_[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9-]{20,}|sk-proj-[A-Za-z0-9_-]{20,}")
 
@@ -19,7 +19,7 @@ def main():
     tests = subprocess.run([sys.executable, "-m", "pytest", "-q", "--no-header", "-p", "no:cacheprovider"], cwd=ROOT)
     ok &= tests.returncode == 0
     if "--vrai-modele" in sys.argv:
-        for script in ['evaluate_sizing.py']:
+        for script in ['evaluate_guardrails.py']:
             print(f"\n— {script}")
             ok &= subprocess.run([sys.executable, script], cwd=ROOT).returncode == 0
     print(f"\nÉtape {STEP} : " + ("tout est vert." if ok else "il reste du travail (voir ci-dessus)."))
