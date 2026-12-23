@@ -61,3 +61,9 @@ CREATE INDEX IF NOT EXISTS actions_pending ON actions(customer_id) WHERE status 
 CREATE SEQUENCE IF NOT EXISTS return_number START 4901;   -- RET-4901, RET-4902…
 CREATE SEQUENCE IF NOT EXISTS order_number START 9001;    -- les commandes passées avec Nova
 
+CREATE TABLE IF NOT EXISTS usage (                 -- étape 7 : messages par client et par jour (plafond de coût)
+    customer_id   text NOT NULL REFERENCES customers(id),
+    day           date NOT NULL DEFAULT current_date,
+    messages      integer NOT NULL DEFAULT 0,
+    PRIMARY KEY (customer_id, day)
+);

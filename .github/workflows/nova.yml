@@ -1,0 +1,53 @@
+# Étape 7 · deux niveaux de contrôle.
+# 1) à chaque push : les tests sans modèle (rapides, gratuits) ; 2) à la demande ou chaque lundi : les évaluations avec le vrai modèle.
+name: nova
+on:
+  push:
+  workflow_dispatch:
+  schedule: [{ cron: "0 6 * * 1" }]
+permissions: { contents: read }          # le workflow lit le dépôt, rien de plus
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:                            # une vraie base PostgreSQL : les tests d'autorisation (commande d'un autre client…) tournent aussi
+      postgres:
+        image: pgvector/pgvector:pg18
+        env: { POSTGRES_USER: nova, POSTGRES_PASSWORD: nova, POSTGRES_DB: nova }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://nova:nova@localhost:5432/nova
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: python db/setup.py
+      - run: python -m pytest -q
+
+  evaluations:
+    if: github.event_name != 'push'
+    needs: tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg18
+        env: { POSTGRES_USER: nova, POSTGRES_PASSWORD: nova, POSTGRES_DB: nova }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://nova:nova@localhost:5432/nova
+      NOVA_BASE_DE_TEST: "1"             # evaluate_agent.py recharge les données : ici, une base jetable
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements-eval.txt
+      - run: python db/setup.py && python ingest.py
+      - run: python evaluate_sizing.py
+      - run: python evaluate_guardrails.py
+      - run: python evaluate_search.py
+      - run: python evaluate_ragas.py
+      - run: python evaluate_agent.py

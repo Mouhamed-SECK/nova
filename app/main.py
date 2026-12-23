@@ -37,6 +37,9 @@ from langchain.agents.middleware.model_call_limit import ModelCallLimitExceededE
 
 from nova import actions
 from nova.tools import TOOLS, NovaContext
+from langchain.agents.middleware import ModelFallbackMiddleware
+
+from nova.llm import create_fallback_llm
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")   # Cloud Run range ces lignes dans Cloud Logging
 logger = logging.getLogger("nova")
@@ -61,6 +64,8 @@ async def lifespan(app: FastAPI):
     # un outil en panne (base, Jira) devient un message d'erreur pour le modèle, au lieu de casser le fil du client
     tool_errors = ToolErrorMiddleware(lambda error, *_: f"Outil momentanément indisponible ({type(error).__name__}).")
     middleware = [*GUARDRAILS, ModelCallLimitMiddleware(run_limit=6, exit_behavior="error"), tool_errors]
+    if (fallback := create_fallback_llm("chat")) is not None:      # étape 7 : un second fournisseur, si le premier tombe
+        middleware.append(ModelFallbackMiddleware(fallback))
     app.state.nova = agent.build_nova(db.checkpointer(app.state.pool), tools=TOOLS, context_schema=NovaContext, middleware=middleware)
     yield
     app.state.pool.close()
@@ -98,6 +103,7 @@ if len(SECRET) < 32:                       # même en local : un secret connu pe
     raise RuntimeError("NOVA_SESSION_SECRET manque (32 caractères au moins) : python -c 'import secrets; print(secrets.token_urlsafe(32))'")
 signer = URLSafeTimedSerializer(SECRET, salt="nova")
 SECURE_COOKIE = os.environ.get("NOVA_SECURE_COOKIE", "1") == "1"          # 0 seulement en local (http://localhost)
+DAILY_LIMIT = int(os.environ.get("NOVA_DAILY_LIMIT", "40"))                       # étape 7 : messages par client et par jour
 
 
 class Login(BaseModel):
@@ -194,12 +200,16 @@ def forget(response: Response, customer: str = Depends(current_customer)):
 
 
 
+def count_message(customer: str):
+    """Étape 7 : un plafond par client et par jour. Un script qui boucle sur le chat coûterait cher : au-delà, on refuse (429)."""
+    raise NotImplementedError('Étape 7 · à vous : incrémenter le compteur du jour du client (INSERT … ON CONFLICT … DO UPDATE … RETURNING), et lever une HTTPException 429 au-delà de DAILY_LIMIT')
 
 
 @app.post("/api/chat")
 def chat(body: Message, customer: str = Depends(current_customer), _turn: None = Depends(one_turn)):
     thread_id = thread_of(customer)
     started = time.monotonic()
+    count_message(customer)
     try:
         r = agent.reply(app.state.nova, thread_id, body.message, context=NovaContext(customer, app.state.pool, app.state.docs, thread_id))
     except ModelCallLimitExceededError:                  # 6 appels du modèle sans réponse : on s'arrête, en français
@@ -215,6 +225,7 @@ class SizeRequest(BaseModel):
 @app.post("/api/pointure")
 def size(body: SizeRequest, customer: str = Depends(current_customer)):
     """Le conseiller de pointure : un enchaînement de prompts fixé par le code (nova/sizing.py), à côté du chat."""
+    count_message(customer)                  # quatre appels au modèle par message : il compte dans le plafond du jour
     messages = [m[:2000] for m in body.messages]   # la même limite qu'un message du chat
     messages = [mask(m) for m in messages]   # le conseiller appelle le modèle hors du chatbot : les PIIMiddleware ne le protègent pas
     return sizing.size_advice(messages).__dict__

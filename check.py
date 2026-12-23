@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-STEP = 6
+STEP = 7
 ROOT = Path(__file__).resolve().parent
 KEYS = re.compile(r"sk-or-v1-[0-9a-f]{20,}|gsk_[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9-]{20,}|sk-proj-[A-Za-z0-9_-]{20,}")
 

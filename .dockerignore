@@ -1,0 +1,20 @@
+# Rien de ceci n'entre dans l'image (le Dockerfile ne copie que app, nova, data/catalog.json et le centre d'aide)
+.git
+.github
+.venv
+venv
+**/__pycache__
+.pytest_cache
+.env
+.env.*
+!.env.example
+docs-kixora/site
+data/*.csv
+data/golden.json
+data/tool_cases.json
+data/resultats-*.json
+tests
+*.md
+!docs-kixora/docs/**/*.md
+_demo/
+outils/
